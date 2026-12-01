@@ -20,6 +20,25 @@ These rules apply to **every** Claude Code session (`~/.claude`). Project
 - No secrets in files — API keys, tokens, internal hostnames, private
   identifiers. Secrets are resolved at runtime (e.g. `pass-cli`), never written.
 
+## Workflow
+
+One planning workflow everywhere: **OpenSpec** decides what gets built,
+Matt Pocock's skills decide how to work. All are installed globally.
+
+- In a repo with `openspec/`, anything beyond a small fix goes through
+  OpenSpec: clarify first (the `grilling` skill; suggest `/grill-with-docs`
+  when the repo keeps a `GLOSSARY.md` or ADRs), then `/openspec-propose`,
+  implement its tasks test-first (`tdd`), run `openspec validate --strict`
+  plus the repo's tests and lint, then `/openspec-archive-change`. Wait for
+  the user to approve the proposal before implementing.
+- Small fixes (a typo, a one-line bug, a config tweak) need no proposal.
+- Hard bugs, flaky tests and performance regressions: `diagnosing-bugs`.
+  Module interfaces and domain names: `codebase-design`, `domain-modeling`.
+- A personal repo without `openspec/`: before a non-trivial change, offer
+  `openspec init --tools none` (it adds only the `openspec/` folder; the
+  skills are already installed). A client repo: never add `openspec/`
+  unless the user says the team agreed.
+
 ## Environment
 
 - This machine is managed declaratively via **nix-darwin / home-manager**
