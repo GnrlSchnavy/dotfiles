@@ -306,6 +306,16 @@ Agents set `model:` to an **alias** only (`opus` / `sonnet`), never a
 full id, so on the work Mac every tier resolves to a TechNL id and an
 agent can't route client work out of the gateway.
 
+## Hub (Linux)
+
+[`nix/hub/default.nix`](../nix/hub/default.nix) (`homeConfigurations.hub`)
+gives the always-on T3 hub pod the shared plumbing (`claude-code.nix`),
+the agent workflow (`agent-workflow.nix`) and the personal `orchestrate`
+skill. The Bash sandbox is off (`sandbox.enabled = false`) because the
+unprivileged pod is already the boundary and lacks the user namespaces
+Linux sandboxing needs. It carries neither the vault skills nor a
+codemem lane.
+
 ## Docker (Colima)
 
 [`nix/profiles/dev/docker.nix`](../nix/profiles/dev/docker.nix), on

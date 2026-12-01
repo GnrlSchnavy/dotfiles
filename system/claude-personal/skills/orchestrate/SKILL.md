@@ -10,7 +10,7 @@ small review findings). Two delegates, so no change is judged by the
 model that wrote it:
 
 - **Neon** (Gemini 4 Neon via Antigravity) — triage, edits, tests →
-  target `{ providerInstanceId: "antigravity", model: "gemini-4-neon", options: [{ id: "thinking_level", value: "high" }] }`
+  target `{ providerInstanceId: "antigravity", model: "gemini-4-neon", options: [{ id: "thought_level", value: "high" }] }`
 - **Vibe** (Mistral) — review →
   target `{ providerInstanceId: "acpRegistry_mistral_vibe", model: "mistral-large-4", options: [{ id: "mode", value: "accept-edits" }, { id: "thinking", value: "high" }] }`
 

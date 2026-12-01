@@ -67,6 +67,20 @@ jobs:
       - name: Settings-merge and agent tests
         run: tests/run.sh
 
+      - name: Build hub home-manager package (Linux)
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+
+          nix build ./nix#homeConfigurations.hub.activationPackage
+
+          for skill in openspec-propose tdd orchestrate; do
+            [ -f "result/home-files/.claude/skills/$skill/SKILL.md" ] \
+              || fail "skill $skill missing from hub activation package"
+          done
+          [ ! -e result/home-files/.claude/skills/vault-today ] \
+            || fail "vault-today must not be in the hub activation package"
+
   # One fresh install per role: `ci` mirrors m5 (dev + personal), `ci-work`
   # the work Mac (dev + work). They run in parallel.
   fresh-install:

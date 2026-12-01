@@ -165,6 +165,8 @@ nix/
 │   ├── ci/                # GitHub Actions runner; m5's profiles and dock; runner.nix = CI overrides
 │   ├── ci-work/           # GitHub Actions runner; the work Mac's profiles and dock; ../ci/runner.nix
 │   └── template/          # copy to onboard a new Mac
+├── hub/                   # standalone Linux home-manager config for the T3 hub pod (not a darwin host)
+│   └── default.nix        # user agent, sandbox off, personal git + env-token credential helper, orchestrate skill
 ├── modules/               # shared nix-darwin modules (every host)
 │   ├── README.md
 │   ├── nix.nix            # nix daemon, gc (weekly, >30d), store optimise, allowUnfree
