@@ -58,6 +58,9 @@
         # this re-allows it there only. The Read tool stays denied. Owned
         # outright (set), so the path leaves when this line does.
         filesystem.allowRead = [ "~/.kube" ];
+        # The homelab's GitOps repo, edited from sessions in other projects.
+        # Lists concatenate, so this adds to the caches path in claude-code.nix.
+        filesystem.allowWrite = [ "~/projects/template-flux" ];
       };
       # Declared rather than installed by hand: the first interactive session
       # fetches any enabled plugin it doesn't have yet. false disables an

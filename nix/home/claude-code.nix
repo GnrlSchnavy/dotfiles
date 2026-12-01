@@ -87,7 +87,8 @@ in
     home.activation.claudeSandboxCaches = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       run mkdir -p ${sandboxCaches}
     '';
-    # The only extra path the sandbox may write. Owned outright (set): union
+    # The extra path the sandbox may write on every host (profiles may add
+    # more; lists concatenate). Owned outright (set): union
     # entries never leave, and paths like ~/.m2, ~/.gradle and ~/.npm must,
     # since code planted there runs outside the sandbox later.
     dotfiles.claude.settings.set.sandbox.filesystem.allowWrite = [ sandboxCaches ];

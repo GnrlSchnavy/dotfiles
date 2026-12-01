@@ -165,9 +165,10 @@ them off in `/sandbox` lasts until the next rebuild. Bash prompts stay
 as they were (`autoAllowBashIfSandboxed: false`, only written when
 unset).
 
-Sandboxed commands can write only to the project folder, `$TMPDIR` and
-`~/.cache/claude-sandbox`, and reach without asking only Maven Central,
-Gradle, npm, the k3s API, the Cloudflare API, `github.com`,
+Sandboxed commands can write only to the project folder, `$TMPDIR`,
+`~/.cache/claude-sandbox` and `~/projects/template-flux` (the homelab's
+GitOps repo, edited from other projects' sessions), and reach without
+asking only Maven Central, Gradle, npm, the k3s API, the Cloudflare API, `github.com`,
 `api.github.com` and `gitlab.com` (other hosts prompt per domain). Builds in the sandbox get their own npm,
 Gradle and Maven caches there (`~/.zshenv` sets `npm_config_cache`,
 `GRADLE_USER_HOME`, `MAVEN_USER_HOME` and `maven.repo.local` when
