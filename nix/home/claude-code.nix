@@ -2,8 +2,9 @@
 #
 # One config dir per machine, ~/.claude. The host's profile decides what it
 # talks to (personal: Claude Max; work: the DevAI gateway) and contributes
-# through the two options below. This module links the shared content
-# (agents, commands, global CLAUDE.md) and merges the owned settings.
+# through the options below. This module links the shared content (agents,
+# commands, global CLAUDE.md, every contributor's skills) and merges the
+# owned settings.
 #
 # ~/.claude/settings.json is rewritten by Claude Code at runtime, so it can't
 # be a Nix-store symlink. Instead the activation step below merges the keys
@@ -40,6 +41,24 @@ let
     ];
     text = builtins.readFile ../../system/bin/merge-claude-settings.sh;
   };
+
+  # Every contributor's skills, copied (not linked) into one directory: a
+  # copy keeps `grep -r` and the CI smoke checks seeing inside each skill. A
+  # name two contributors share fails the build instead of one silently
+  # winning.
+  skillsDir = pkgs.runCommand "claude-skills" { } ''
+    mkdir $out
+    for dir in ${lib.escapeShellArgs (map (p: "${p}") cfg.skills)}; do
+      for skill in "$dir"/*/; do
+        name=$(basename "$skill")
+        if [ -e "$out/$name" ]; then
+          echo "skill $name is in two sources" >&2
+          exit 1
+        fi
+        cp -rL "$skill" "$out/$name"
+      done
+    done
+  '';
 in
 {
   options.dotfiles.claude = {
@@ -57,6 +76,14 @@ in
       default = [ ];
       description = "Files appended, in order, to the global ~/.claude/CLAUDE.md.";
     };
+    skills = lib.mkOption {
+      type = lib.types.listOf (lib.types.either lib.types.package lib.types.path);
+      default = [ ];
+      description = ''
+        Directories of skills (one subdirectory per skill), copied together
+        into ~/.claude/skills. A skill name in two of them fails the build.
+      '';
+    };
   };
 
   config = {
@@ -68,6 +95,7 @@ in
       # Static, never rewritten by the app, so safe as read-only store links.
       ".claude/agents".source = ../../system/.claude/agents;
       ".claude/commands".source = ../../system/.claude/commands;
+      ".claude/skills" = lib.mkIf (cfg.skills != [ ]) { source = skillsDir; };
     };
 
     dotfiles.claude.settings.env.DOTFILES_LINT_PATH = "${lintTools}/bin";

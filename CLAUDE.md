@@ -80,13 +80,13 @@ post-install step.
 | Secrets (Proton Pass refs, `pass-get`/`pass-render`) | `nix/home/secrets.nix` ([docs/secrets.md](docs/secrets.md)) |
 | Claude Code plumbing: settings merge (`dotfiles.claude.settings`), `CLAUDE.md` overlays, agents/commands links | `nix/home/claude-code.nix` ([docs/claude-code.md](docs/claude-code.md#shared-plumbing)) |
 | SSH keys (Proton Pass agent, `~/.ssh/config`; vault + hosts + public keys per profile) | `nix/home/ssh.nix`, `nix/profiles/*/ssh.nix` + `ssh/*.pub` ([docs/ssh.md](docs/ssh.md)) |
-| Claude Code, personal: Max, Bash sandbox, plugins; vault skills | `nix/profiles/personal/{claude,vault}.nix` ([docs/claude-code.md](docs/claude-code.md#personal-profile)) |
+| Claude Code, personal: Max, Bash sandbox, plugins; vault skills; the `orchestrate` skill | `nix/profiles/personal/{claude,vault}.nix`, `system/claude-personal/skills/` ([docs/claude-code.md](docs/claude-code.md#personal-profile)) |
 | Git push/pull from Claude's Bash sandbox (every host) | `nix/home/sandbox-git.nix` ([docs/claude-code.md](docs/claude-code.md#git-pushpull-from-the-sandbox)) |
 | Claude Code, work: `cc-work`/`cc-work-desktop` (DevAI), gateway check, model aliases, `cc-tooling` | `nix/profiles/work/claude.nix` ([docs/claude-code.md](docs/claude-code.md#work-profile)) |
 | codemem memory (`dotfiles.codemem.lane`/`.observer`, set by the profiles) | `nix/home/codemem.nix` ([docs/claude-code.md](docs/claude-code.md#codemem-memory)) |
 | Claude Code settings snapshot, agents/commands/skills, global `CLAUDE.md` | `system/.claude/` ([docs/claude-code.md](docs/claude-code.md)) |
 | Work hooks + Ahold `CLAUDE.md` overlay | `system/claude-work/` ([docs/claude-code.md](docs/claude-code.md#work-profile)) |
-| Agent workflow (`/flow`, roles, model tiers) | `system/.claude/agents/` + `commands/flow*.md` ([docs/agent-workflow.md](docs/agent-workflow.md)) |
+| Agent workflow: OpenSpec + Matt Pocock's skills (pinned), the global Workflow rule; specialist agents | `nix/home/agent-workflow.nix`, `system/.claude/CLAUDE.md`, `system/.claude/agents/` ([docs/agent-workflow.md](docs/agent-workflow.md)) |
 | Per-client agents/rules | private per-client repo + `cc-tooling` ([docs/client-tooling.md](docs/client-tooling.md)) |
 | Neovim (NixVim) | `nix/nixvim/config/` — built per-host by `mkNvim` in `nix/flake.nix`; it is **not** a standalone flake |
 | Flake inputs / host registration | `nix/flake.nix` |
@@ -134,45 +134,8 @@ hardcoded formula list in
 
 ## Orchestrator mode (T3 Code)
 
-When the user asks you to **orchestrate** a task from a T3 Code
-thread, act as orchestrator: you (Opus) plan, dispatch and judge, but
-never edit files yourself. (This is separate from the `/flow` agent
-workflow in [docs/agent-workflow.md](docs/agent-workflow.md), which
-runs inside a single Claude Code session.)
-
-Two delegates — Neon does the work, Vibe reviews it, so no change is
-judged by the model that wrote it:
-
-- **Neon** (Gemini 4 Neon via Antigravity) — triage, edits, tests →
-  target `{ providerInstanceId: "antigravity", model: "gemini-4-neon", options: [{ id: "thinking_level", value: "high" }] }`
-- **Vibe** (Mistral) — review →
-  target `{ providerInstanceId: "acpRegistry_mistral_vibe", model: "mistral-large-4", options: [{ id: "mode", value: "accept-edits" }, { id: "thinking", value: "high" }] }`
-
-If either is unavailable (`orchestrator_capabilities`), say so and
-stop — don't substitute another model unasked.
-
-1. **Triage** (optional): dispatch a read-only survey to Neon so you
-   plan from facts, not guesses.
-2. **Decompose** the goal into numbered, self-contained steps.
-3. **Dispatch** each step to Neon with one `delegate_task`
-   (`mode: "async"`, unique `clientRequestId`, short `title`):
-   - `task` must be self-contained — the child sees only this text:
-     repo path, exact files, constraints, acceptance check (command +
-     expected output), and a must-NOT list (no commits unless told,
-     follow this file).
-   - `role`: `research` | `implementation` | `test`;
-     `isolation`: `shared` (sequential, this checkout) or `worktree`
-     (parallel, own branch).
-4. **Wait**: the result's `next` says completion wakes the thread —
-   end your turn after dispatching; never poll `task_status`, never
-   sleep-loop. Read results with `t3_thread_read(childThreadId)`.
-5. **Review** every result with a *new* `delegate_task` to Vibe
-   (`role: "review"`; its `task` says report findings, edit nothing);
-   never re-ask the same child via `t3_thread_send`. Fix small
-   findings yourself.
-6. **Cleanup**: `task_cancel(taskId)` for finished delegates; never
-   `t3_thread_interrupt` a `childThreadId`.
-7. **PRs**: `link_pull_request` (full URL, every layer);
-   `watch_pull_request` while a merge waits on checks,
-   `unwatch_pull_request` before handback. Delegated children never
-   watch.
+When the user asks you to **orchestrate** a task, use the `orchestrate`
+skill (`system/claude-personal/skills/orchestrate/`, personal profile
+only): you plan and judge, Neon (Gemini via Antigravity) does the work,
+Vibe (Mistral) reviews it, behind fixed gates. It sends code to Google and
+Mistral, so it is never on the work Mac.

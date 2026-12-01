@@ -52,9 +52,10 @@
       # disabled under Homebrew); onActivation.upgrade picks up new versions.
       "protonpass/tap/pass-cli"
 
-      # AI coding tools that release about weekly; stable nixpkgs lags.
+      # An AI coding tool that releases about weekly; stable nixpkgs lags.
+      # (OpenSpec, which does too, comes from nixpkgs-unstable instead, built
+      # together with its skills: nix/home/agent-workflow.nix.)
       "opencode"
-      "openspec"
     ];
   };
 }

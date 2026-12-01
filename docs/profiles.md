@@ -23,7 +23,7 @@ an app or brew in a profile's `homebrew.nix` isn't named here.
 | Claude Code backend | Claude Max login | TechNL GenAI gateway via DevAI CLI only |
 | Start Claude with | `claude` or the desktop app | `cc-work` or `cc-work-desktop` |
 | Bash sandbox | always on | always on |
-| Plugins | codemem + superpowers, code-review, playwright, … | codemem only |
+| Plugins | codemem + code-review, playwright, … (superpowers off) | codemem only |
 | Blocking hooks | none | gateway check on every prompt and tool call |
 | Extra `CLAUDE.md` | — | Ahold overlay (data isolation, stack) |
 | codemem extracts via | local Claude (Max) | TechNL proxy |
@@ -62,11 +62,17 @@ Not a profile: `nix/modules/` and `nix/home/` apply to every host.
   the repo's pre-commit lint.
 - **Secrets** (`home/secrets.nix`): `pass-check`, `pass-get`,
   `pass-render` around Proton Pass ([secrets.md](secrets.md)).
+- **Agent workflow** (`home/agent-workflow.nix`): the OpenSpec CLI
+  (2.x, from nixpkgs-unstable) and its skills (`/openspec`,
+  `/openspec-propose`, `-apply-change`, `-archive-change`, …), and twelve
+  of Matt Pocock's skills (`grilling`, `/grill-with-docs`, `tdd`,
+  `diagnosing-bugs`, `domain-modeling`, …), all pinned in the flake. The
+  global `CLAUDE.md` says when to use which ([agent-workflow.md](agent-workflow.md)).
+  `OPENSPEC_TELEMETRY=0` and `DO_NOT_TRACK=1` everywhere.
 - **Claude Code plumbing** (`home/claude-code.nix`): one config dir,
-  `~/.claude`; the shared subagents (planner, architect, developer,
-  reviewer, closer and ~30 specialists) and commands (`/flow`,
-  `/flow-plan`, `/flow-review`, `/flow-close`, `/search-web`); the global
-  `CLAUDE.md`; the settings merge that writes each profile's owned keys
+  `~/.claude`; the shared specialist subagents (~28) and the
+  `/search-web` command; the global `CLAUDE.md`; `~/.claude/skills`
+  assembled from every profile's skills; the settings merge that writes each profile's owned keys
   into `~/.claude/settings.json` on every rebuild.
 - **Git push and pull from Claude's sandbox** (`home/sandbox-git.nix`):
   the sandbox reaches `github.com` and may use the SSH agent holding the
@@ -106,7 +112,7 @@ From Homebrew, each for a stated reason (`homebrew.nix`):
 |---|---|
 | `fluxcd/tap/flux` | official tap; tracks the cluster's controller releases |
 | `protonpass/tap/pass-cli` | official tap; brew owns its updates |
-| `opencode`, `openspec` | release about weekly; stable nixpkgs lags. On the client Mac too, by choice; there OpenCode is outside the DevAI gateway, so point it only at providers the client allows |
+| `opencode` | releases about weekly; stable nixpkgs lags. On the client Mac too, by choice; there OpenCode is outside the DevAI gateway, so point it only at providers the client allows |
 
 ### Alfred on Cmd-Space
 
@@ -210,9 +216,9 @@ server URL and token from `Infra/Home Assistant`, fetched per call
   and GitHub (SSH); the Colima socket (so Claude can run `docker` and
   Testcontainers); localhost binding (tests reaching published ports).
   Secrets it never needs are unreadable ([claude-code.md](claude-code.md#secrets-claude-cant-read)).
-- **Plugins**: codemem, superpowers, frontend-design, context7,
+- **Plugins**: codemem, frontend-design, context7,
   code-review, code-simplifier, skill-creator, playwright, feature-dev,
-  kotlin-lsp (clangd-lsp and swift-lsp off). Fetched by the first
+  kotlin-lsp (clangd-lsp, swift-lsp and superpowers off). Fetched by the first
   interactive session.
 - **Lint in the sandbox**: `DOTFILES_LINT_PATH` gives the dotfiles'
   pre-commit hook its tools, since `nix develop` can't run there.

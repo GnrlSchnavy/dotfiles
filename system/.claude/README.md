@@ -14,8 +14,8 @@ gateway on the work Mac — comes from the host's profile
 | `README.md` | symlink → `~/.claude/README.md` | This file |
 | `CLAUDE.md` | → `~/.claude/CLAUDE.md`, with the profile's overlay appended | Global baseline instructions |
 | `agents/` | symlink → `~/.claude/agents` (read-only dir) | Custom subagent definitions |
-| `commands/` | symlink → `~/.claude/commands` (read-only dir) | Custom slash commands, incl. `/flow*` |
-| `skills/` | → `~/.claude/skills`, vault path filled in (personal profile only) | Custom skills (vault-* etc.) |
+| `commands/` | symlink → `~/.claude/commands` (read-only dir) | Custom slash commands (`/search-web`) |
+| `skills/` | → part of `~/.claude/skills`, vault path filled in (personal profile only) | The vault-* skills; OpenSpec's and Matt Pocock's come from `nix/home/agent-workflow.nix` |
 | `settings.json` | **NOT symlinked** — reference snapshot | Creates `~/.claude/settings.json` when absent; owned keys merged on every rebuild |
 
 On the work Mac, `~/.claude/hooks` comes from

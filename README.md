@@ -113,6 +113,7 @@ sudo darwin-rebuild --rollback
 | Java/Node versions (mise) | [`nix/home/mise.nix`](nix/home/mise.nix) |
 | Claude Code settings merge, `CLAUDE.md`, agents/commands | [`nix/home/claude-code.nix`](nix/home/claude-code.nix) |
 | Claude Code, personal (Max, sandbox, plugins) / work (`cc-work`, gateway check) | [`nix/profiles/personal/claude.nix`](nix/profiles/personal/claude.nix) / [`nix/profiles/work/claude.nix`](nix/profiles/work/claude.nix) |
+| Agent workflow: OpenSpec + Matt Pocock's skills (every machine) | [`nix/home/agent-workflow.nix`](nix/home/agent-workflow.nix) |
 | codemem memory | [`nix/home/codemem.nix`](nix/home/codemem.nix) |
 | Git config (personal identity by default; work in the `work` profile) | [`nix/home/git.nix`](nix/home/git.nix) |
 | New dotfile to symlink (e.g. `.foorc`) | [`nix/home/files.nix`](nix/home/files.nix) |
@@ -157,7 +158,8 @@ After any edit: `git add` the change (flakes need it staged) and rebuild.
 │   │   ├── ssh.nix            ← Proton Pass SSH agents + ~/.ssh/config
 │   │   ├── sandbox-git.nix    ← git push/pull from Claude's Bash sandbox
 │   │   ├── backup.nix         ← weekly scripts/backup.sh (launchd)
-│   │   ├── claude-code.nix    ← Claude Code plumbing: settings merge, CLAUDE.md, agents
+│   │   ├── claude-code.nix    ← Claude Code plumbing: settings merge, CLAUDE.md, agents, skills
+│   │   ├── agent-workflow.nix ← OpenSpec CLI + skills, Matt Pocock's skills (pinned)
 │   │   └── codemem.nix        ← codemem lane + observer config
 │   └── nixvim/                ← neovim configuration as a nix module
 │       └── config/            ← imported by flake.nix's per-host nvim build
@@ -166,6 +168,7 @@ After any edit: `git add` the change (flakes need it staged) and rebuild.
 ├── system/.claude/            ← Claude Code: settings snapshot, CLAUDE.md, agents,
 │                                 commands, skills (home/claude-code.nix + profiles)
 ├── system/claude-work/        ← work profile: hooks + Ahold CLAUDE.md overlay
+├── system/claude-personal/    ← personal profile: the orchestrate skill
 ├── system/bin/                ← settings merge, claude-git-ssh, cc-tooling
 │
 ├── .github/workflows/check.yml ← Linux eval + tests, then fresh-install CI
@@ -261,7 +264,7 @@ Canonical docs live in [`docs/`](docs/):
 - [`docs/packages.md`](docs/packages.md) — Nix vs Homebrew vs MAS strategy, adding/removing packages
 - [`docs/shell-and-dotfiles.md`](docs/shell-and-dotfiles.md) — zsh setup, dotfile symlinking, files apps rewrite at runtime
 - [`docs/claude-code.md`](docs/claude-code.md) — Claude Code per profile (personal Max / work DevAI), Docker (Colima), codemem memory
-- [`docs/agent-workflow.md`](docs/agent-workflow.md) — the `/flow` multi-agent workflow
+- [`docs/agent-workflow.md`](docs/agent-workflow.md) — the agent workflow: OpenSpec + Matt Pocock's skills, orchestrator mode, specialist agents
 - [`docs/client-tooling.md`](docs/client-tooling.md) — per-client tooling (`cc-tooling`) and onboarding a client
 - [`docs/secrets.md`](docs/secrets.md) — Proton Pass references and helpers
 - [`docs/operations.md`](docs/operations.md) — rebuilds, updates, maintenance scripts, troubleshooting

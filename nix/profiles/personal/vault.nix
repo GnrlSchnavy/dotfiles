@@ -6,7 +6,7 @@ let
   vault = "${config.home.homeDirectory}/Documents/Obsidian/Yvan_claude";
 
   # The skills name the vault as @VAULT@; fill in this machine's path.
-  skills = pkgs.runCommand "claude-skills" { } ''
+  skills = pkgs.runCommand "vault-skills" { } ''
     cp -r ${../../../system/.claude/skills} $out
     chmod -R u+w $out
     find $out -name '*.md' -exec sed -i 's|@VAULT@|${vault}|g' {} +
@@ -15,5 +15,5 @@ let
 in
 {
   home.sessionVariables.OBSIDIAN_VAULT = vault;
-  home.file.".claude/skills".source = skills;
+  dotfiles.claude.skills = [ skills ];
 }

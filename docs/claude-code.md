@@ -15,14 +15,17 @@ machine, not config on a shared one.
 ## Shared plumbing
 
 [`nix/home/claude-code.nix`](../nix/home/claude-code.nix), on every
-host. It links the static files and declares two options the profiles
-set:
+host. It links the static files and declares three options the
+profiles set:
 
 - `dotfiles.claude.settings` — keys Nix owns in
   `~/.claude/settings.json`, grouped by how they merge (`env`, `union`,
   `hooks`, `default`, `set`; see [Settings merge](#settings-merge)).
 - `dotfiles.claude.instructions` — files appended, in order, to the
   global `~/.claude/CLAUDE.md`.
+- `dotfiles.claude.skills` — directories of skills, copied together into
+  `~/.claude/skills`. Copies rather than links, so `grep -r` sees inside
+  them; a skill name two contributors share fails the build.
 
 Read-only symlinks, recreated on every rebuild:
 
@@ -31,7 +34,7 @@ Read-only symlinks, recreated on every rebuild:
 | `~/.claude/CLAUDE.md` | `system/.claude/CLAUDE.md` + `dotfiles.claude.instructions` | `claude-code.nix` |
 | `~/.claude/README.md` | `system/.claude/README.md` | `claude-code.nix` |
 | `~/.claude/agents`, `commands` | `system/.claude/{agents,commands}/` | `claude-code.nix` |
-| `~/.claude/skills` | `system/.claude/skills/`, vault path filled in | `profiles/personal/vault.nix` |
+| `~/.claude/skills` | every `dotfiles.claude.skills` entry | `claude-code.nix` |
 | `~/.claude/hooks` | `system/claude-work/hooks/` | `profiles/work/claude.nix` |
 
 To change one: edit the source in the repo, `git add`, rebuild. Files
@@ -200,11 +203,22 @@ the full lint, gitleaks on the staged changes included, before anything
 is pushed to this public repo. Without the variable (a session older than
 the rebuild) the hook refuses the commit; start a new session.
 
+### Orchestrate skill
+
+`system/claude-personal/skills/orchestrate/`, added to
+`dotfiles.claude.skills` by `profiles/personal/claude.nix`. When you ask
+Claude to orchestrate a task from a T3 Code thread, it plans and judges
+while Neon (Gemini via Antigravity) does the work and Vibe (Mistral)
+reviews it, behind fixed gates (approved proposal → Neon → `openspec
+validate --strict` + tests + lint → Vibe → archive → PR). Personal only:
+it sends code to Google and Mistral.
+
 ### Vault skills
 
 [`nix/profiles/personal/vault.nix`](../nix/profiles/personal/vault.nix)
-links `system/.claude/skills/` (the `vault-*` Obsidian skills) with the
-vault path substituted for `@VAULT@`, and sets `OBSIDIAN_VAULT` for the
+adds `system/.claude/skills/` (the `vault-*` Obsidian skills) to
+`dotfiles.claude.skills` with the vault path substituted for `@VAULT@`,
+and sets `OBSIDIAN_VAULT` for the
 `notes`/`note` shell functions. Personal only. Notes include web clippings,
 so the skills pre-approve only reading, the `obsidian` CLI and (for
 `vault-today` and `vault-graduate`) writing inside the vault; any other
@@ -409,14 +423,15 @@ LTS covers it.
 
 ## Agent workflow
 
-A schema-driven, multi-agent way to take a feature from spec to merged:
-the `/flow <spec>` command makes the main session the **lead**, which
-dispatches role subagents (`planner` on Opus; `architect`/`developer`/
-`reviewer`/`closer` on Sonnet) and the specialists, and enforces an
-escalation ladder + review gates. `/flow-plan`, `/flow-review` and
-`/flow-close` run single steps. Roles live in `system/.claude/agents/`,
-commands in `system/.claude/commands/`; tiers are model aliases each
-machine maps to its own models.
+One planning workflow on every machine: OpenSpec decides what gets built
+(`/openspec-propose` → implement → `/openspec-archive-change`), twelve of
+Matt Pocock's skills decide how to work (`grilling`, `tdd`,
+`diagnosing-bugs`, …). Both are pinned in the flake
+(`nix/home/agent-workflow.nix`); the global `CLAUDE.md` says when to use
+which. On m5 the `orchestrate` skill adds Neon/Vibe orchestration. The
+specialist agents in `system/.claude/agents/` stay, with model tiers as
+aliases each machine maps to its own models. Superpowers and `/flow`
+were retired for this in December 2026.
 
 Full reference: [Agent workflow](agent-workflow.md).
 
