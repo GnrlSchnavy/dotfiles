@@ -182,7 +182,7 @@ nix/
 │   ├── secrets.nix        # pass-get / pass-render / pass-check (Proton Pass)
 │   ├── ssh.nix            # dotfiles.ssh.{vault,gitVault,hosts}; Proton Pass SSH agents, ~/.ssh/config
 │   ├── sandbox-git.nix    # git push/pull from the Bash sandbox via the git-keys agent
-│   ├── claude-code.nix    # dotfiles.claude.{settings,instructions}; settings merge; agents/commands links
+│   ├── claude-code.nix    # dotfiles.claude.{settings,instructions,skills}; settings merge; agents/commands/skills links
 │   ├── codemem.nix        # dotfiles.codemem.{lane,observer}; observer config, lane dir, plugin
 │   └── backup.nix         # launchd agent: scripts/backup.sh weekly (Mondays 12:00)
 └── nixvim/config/         # Neovim module (NOT a flake), built per host by mkNvim

@@ -15,14 +15,17 @@ machine, not config on a shared one.
 ## Shared plumbing
 
 [`nix/home/claude-code.nix`](../nix/home/claude-code.nix), on every
-host. It links the static files and declares two options the profiles
-set:
+host. It links the static files and declares three options the
+profiles set:
 
 - `dotfiles.claude.settings` — keys Nix owns in
   `~/.claude/settings.json`, grouped by how they merge (`env`, `union`,
   `hooks`, `default`, `set`; see [Settings merge](#settings-merge)).
 - `dotfiles.claude.instructions` — files appended, in order, to the
   global `~/.claude/CLAUDE.md`.
+- `dotfiles.claude.skills` — directories of skills, copied together into
+  `~/.claude/skills`. Copies rather than links, so `grep -r` sees inside
+  them; a skill name two contributors share fails the build.
 
 Read-only symlinks, recreated on every rebuild:
 
@@ -31,7 +34,7 @@ Read-only symlinks, recreated on every rebuild:
 | `~/.claude/CLAUDE.md` | `system/.claude/CLAUDE.md` + `dotfiles.claude.instructions` | `claude-code.nix` |
 | `~/.claude/README.md` | `system/.claude/README.md` | `claude-code.nix` |
 | `~/.claude/agents`, `commands` | `system/.claude/{agents,commands}/` | `claude-code.nix` |
-| `~/.claude/skills` | `system/.claude/skills/`, vault path filled in | `profiles/personal/vault.nix` |
+| `~/.claude/skills` | every `dotfiles.claude.skills` entry | `claude-code.nix` |
 | `~/.claude/hooks` | `system/claude-work/hooks/` | `profiles/work/claude.nix` |
 
 To change one: edit the source in the repo, `git add`, rebuild. Files
@@ -202,8 +205,9 @@ the rebuild) the hook refuses the commit; start a new session.
 ### Vault skills
 
 [`nix/profiles/personal/vault.nix`](../nix/profiles/personal/vault.nix)
-links `system/.claude/skills/` (the `vault-*` Obsidian skills) with the
-vault path substituted for `@VAULT@`, and sets `OBSIDIAN_VAULT` for the
+adds `system/.claude/skills/` (the `vault-*` Obsidian skills) to
+`dotfiles.claude.skills` with the vault path substituted for `@VAULT@`,
+and sets `OBSIDIAN_VAULT` for the
 `notes`/`note` shell functions. Personal only. Notes include web clippings,
 so the skills pre-approve only reading, the `obsidian` CLI and (for
 `vault-today` and `vault-graduate`) writing inside the vault; any other

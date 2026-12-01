@@ -15,5 +15,5 @@ let
 in
 {
   home.sessionVariables.OBSIDIAN_VAULT = vault;
-  home.file.".claude/skills".source = skills;
+  dotfiles.claude.skills = [ skills ];
 }
