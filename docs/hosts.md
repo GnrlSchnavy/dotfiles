@@ -36,6 +36,18 @@ Until October 2026 m5 also served as the work machine, running a
 personal and a work Claude Code setup side by side; client work moved
 to the client-issued Mac.
 
+## The hub (not a darwin host)
+
+[`nix/hub/default.nix`](../nix/hub/default.nix) is a standalone Linux
+(`x86_64-linux`) home-manager configuration (`homeConfigurations.hub`),
+not a nix-darwin host, so it lives outside `nix/hosts/`. It configures
+the always-on T3 Code server pod on the homelab k3s cluster (user
+`agent`, `/home/agent`) with the shared Claude Code plumbing, the agent
+workflow, the `orchestrate` skill, and a personal HTTPS git setup backed
+by scoped environment tokens (`GITHUB_TOKEN`, `GITLAB_TOKEN`). Its
+activation package is built in CI and baked into the hub's container
+image.
+
 ## The dotfiles clones
 
 [`nix/home/git.nix`](../nix/home/git.nix) assumes this repo may be

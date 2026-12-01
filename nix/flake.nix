@@ -184,6 +184,21 @@
     {
       darwinConfigurations = builtins.mapAttrs (_: mkDarwin) hosts;
 
+      # Standalone Linux home-manager configuration for the always-on T3 hub pod
+      # (not a darwin host; lives in nix/hub/ so hosts/ stays macOS-only).
+      homeConfigurations.hub = home-manager.lib.homeManagerConfiguration {
+        pkgs = import inputs.nixpkgs {
+          system = "x86_64-linux";
+          config.allowUnfree = true;
+        };
+        extraSpecialArgs = { inherit inputs; };
+        modules = [
+          ./home/claude-code.nix
+          ./home/agent-workflow.nix
+          ./hub
+        ];
+      };
+
       # `nix fmt` formats every .nix file in the repo.
       formatter = forAllSystems (pkgs: pkgs.nixfmt-tree);
 
@@ -195,9 +210,10 @@
         };
       });
 
-      # `nix flake check` skips darwinConfigurations entirely; exposing each
-      # host's system here is what makes `nix flake check --no-build` evaluate
-      # it (add --all-systems on a machine of another platform, e.g. Linux CI).
+      # `nix flake check` skips darwinConfigurations and homeConfigurations;
+      # exposing each host's system and the hub activation package here is what
+      # makes `nix flake check --no-build` evaluate them (add --all-systems on
+      # a machine of another platform, e.g. Linux CI).
       # The onboarding template is checked too, the way onboarding uses it:
       # with a dock copied in (its step 2) and its REPLACE_ME_* placeholders
       # as they are, which are valid values.
@@ -212,6 +228,7 @@
           {
             aarch64-darwin.template =
               (mkDarwin (import ./hosts/template // { systemModules = [ ./hosts/m5/dock.nix ]; })).system;
+            x86_64-linux.hub = self.homeConfigurations.hub.activationPackage;
           }
           self.darwinConfigurations;
     };
