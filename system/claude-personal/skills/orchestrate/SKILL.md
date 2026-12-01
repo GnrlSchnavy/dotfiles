@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Orchestrate a task from a T3 Code thread with other models — you plan, dispatch and judge; Neon (Gemini via Antigravity) does the work, Vibe (Mistral) reviews it. Use when the user asks to orchestrate, or to have Neon or Vibe do or review work.
+description: Orchestrate a task with other models from a T3 Code thread (needs T3's delegate_task tools) — you plan, dispatch and judge; Neon (Gemini via Antigravity) does the work, Vibe (Mistral) reviews it. Use when, in a T3 Code thread, the user asks to orchestrate, or to have Neon or Vibe do or review work. Outside T3 Code, say it needs a T3 thread instead.
 ---
 
 # Orchestrate (T3 Code)
@@ -22,8 +22,8 @@ Never on client code.
 
 ## Gates
 
-A change moves on only when the previous gate passed. Gates 3 and 4 are
-exit codes, not opinions.
+A change moves on only when the previous gate passed. Gate 3 is exit
+codes, not opinions; gate 4 is a model that didn't write the change.
 
 1. **Proposal approved.** In a repo with `openspec/`, the change exists as
    an OpenSpec change (`/openspec-propose`) and the user approved it. In a
