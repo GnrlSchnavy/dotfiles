@@ -264,7 +264,7 @@ Canonical docs live in [`docs/`](docs/):
 - [`docs/packages.md`](docs/packages.md) — Nix vs Homebrew vs MAS strategy, adding/removing packages
 - [`docs/shell-and-dotfiles.md`](docs/shell-and-dotfiles.md) — zsh setup, dotfile symlinking, files apps rewrite at runtime
 - [`docs/claude-code.md`](docs/claude-code.md) — Claude Code per profile (personal Max / work DevAI), Docker (Colima), codemem memory
-- [`docs/agent-workflow.md`](docs/agent-workflow.md) — the `/flow` multi-agent workflow
+- [`docs/agent-workflow.md`](docs/agent-workflow.md) — the agent workflow: OpenSpec + Matt Pocock's skills, orchestrator mode, specialist agents
 - [`docs/client-tooling.md`](docs/client-tooling.md) — per-client tooling (`cc-tooling`) and onboarding a client
 - [`docs/secrets.md`](docs/secrets.md) — Proton Pass references and helpers
 - [`docs/operations.md`](docs/operations.md) — rebuilds, updates, maintenance scripts, troubleshooting

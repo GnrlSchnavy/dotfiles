@@ -13,7 +13,7 @@ precise enough for both humans and AI agents making changes.
 | [ssh.md](ssh.md) | Set up or rotate SSH keys (they live in Proton Pass; one vault per profile), onboard a Mac's SSH |
 | [secrets.md](secrets.md) | Reference a secret from Proton Pass (`pass-get`/`pass-render`), or onboard a machine to the vault |
 | [claude-code.md](claude-code.md) | Manage Claude Code settings, agents, commands, skills; the personal (Max, sandbox) and work (`cc-work`, gateway check) setups; Docker (Colima); codemem memory |
-| [agent-workflow.md](agent-workflow.md) | Use or extend the multi-agent workflow (`/flow`, planner/…), model tiers |
+| [agent-workflow.md](agent-workflow.md) | The agent workflow: OpenSpec + Matt Pocock's skills, orchestrator mode, specialist agents, model tiers |
 | [client-tooling.md](client-tooling.md) | Set up per-client Claude Code tooling (private repo + `cc-tooling`), onboard/switch clients |
 | [nvim-cheatsheet.md](nvim-cheatsheet.md) | Look up Neovim keybindings while learning the NixVim setup |
 | [operations.md](operations.md) | Rebuild, update, health-check, back up, troubleshoot |

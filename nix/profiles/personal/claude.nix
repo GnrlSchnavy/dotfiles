@@ -67,7 +67,10 @@
       # fetches any enabled plugin it doesn't have yet. false disables an
       # installed plugin; a /plugin toggle lasts until the next rebuild.
       enabledPlugins = {
-        "superpowers@claude-plugins-official" = true;
+        # Retired: OpenSpec + Matt Pocock's skills are the one planning
+        # workflow (home/agent-workflow.nix); its forced session hook fought
+        # them. false (not removed) so an installed copy is turned off.
+        "superpowers@claude-plugins-official" = false;
         "frontend-design@claude-plugins-official" = true;
         "context7@claude-plugins-official" = true;
         "code-review@claude-plugins-official" = true;

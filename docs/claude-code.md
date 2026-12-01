@@ -422,14 +422,15 @@ LTS covers it.
 
 ## Agent workflow
 
-A schema-driven, multi-agent way to take a feature from spec to merged:
-the `/flow <spec>` command makes the main session the **lead**, which
-dispatches role subagents (`planner` on Opus; `architect`/`developer`/
-`reviewer`/`closer` on Sonnet) and the specialists, and enforces an
-escalation ladder + review gates. `/flow-plan`, `/flow-review` and
-`/flow-close` run single steps. Roles live in `system/.claude/agents/`,
-commands in `system/.claude/commands/`; tiers are model aliases each
-machine maps to its own models.
+One planning workflow on every machine: OpenSpec decides what gets built
+(`/openspec-propose` → implement → `/openspec-archive-change`), twelve of
+Matt Pocock's skills decide how to work (`grilling`, `tdd`,
+`diagnosing-bugs`, …). Both are pinned in the flake
+(`nix/home/agent-workflow.nix`); the global `CLAUDE.md` says when to use
+which. On m5 the `orchestrate` skill adds Neon/Vibe orchestration. The
+specialist agents in `system/.claude/agents/` stay, with model tiers as
+aliases each machine maps to its own models. Superpowers and `/flow`
+were retired for this in December 2026.
 
 Full reference: [Agent workflow](agent-workflow.md).
 

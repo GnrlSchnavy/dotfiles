@@ -177,6 +177,15 @@ jobs:
           jq -e --arg c "$HOME/.cache/claude-sandbox" '.sandbox.filesystem.allowWrite == [$c]' \
             "$s" >/dev/null || fail "$s: the sandbox may write outside its own caches"
 
+          # The agent workflow (nix/home/agent-workflow.nix): OpenSpec 2.x and
+          # its skills, Matt Pocock's skills, and /flow gone
+          openspec --version | grep -q '^2\.' || fail "openspec isn't 2.x: $(openspec --version 2>&1)"
+          for skill in openspec openspec-propose openspec-apply-change openspec-archive-change \
+            grilling grill-with-docs tdd diagnosing-bugs writing-for-agents; do
+            [ -f ~/.claude/skills/"$skill"/SKILL.md ] || fail "skill $skill missing from ~/.claude/skills"
+          done
+          [ ! -e ~/.claude/commands/flow.md ] || fail "/flow is still installed"
+
           case "$HOST" in
             ci) # personal profile: Max with the Bash sandbox, vault skills, firewall
               fw=/usr/libexec/ApplicationFirewall/socketfilterfw
@@ -189,8 +198,17 @@ jobs:
                 "$s" >/dev/null || fail "$s: gh and glab can't verify TLS in the sandbox"
               [ -d ~/.codemem/personal ] || fail "codemem dir missing"
               if grep -rq '@VAULT@' ~/.claude/skills/; then fail "vault path not filled in the skills"; fi
+              for skill in vault-today orchestrate; do
+                [ -f ~/.claude/skills/"$skill"/SKILL.md ] || fail "skill $skill missing from ~/.claude/skills"
+              done
+              jq -e '.enabledPlugins["superpowers@claude-plugins-official"] == false' \
+                "$s" >/dev/null || fail "$s doesn't turn superpowers off"
               ;;
             ci-work) # work profile: gateway check, overlay, cc-work, AKS tools
+              # orchestrate sends code to Google and Mistral; the vault is personal
+              for skill in vault-today orchestrate; do
+                [ ! -e ~/.claude/skills/"$skill" ] || fail "skill $skill must not reach the work Mac"
+              done
               hook=~/.claude/hooks/gateway-check.sh
               [ -x "$hook" ] || fail "$hook is not executable"
               jq -e --arg h "$hook" '[.hooks.PreToolUse[].hooks[].command] | index($h)' \

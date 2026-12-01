@@ -232,7 +232,7 @@ client-specific judgement is the **channel**:
 
 - **Subagents don't nest.** Claude Code subagents can't dispatch subagents, so
   a client agent meant to orchestrate others must be run from the main session
-  (a slash command), like `/flow`.
+  (a slash command or a skill).
 - **Project agents shadow global ones** with the same `name`. Give client
   agents distinct names unless overriding is the point.
 - **Pushing the private repo.** On the work Mac git uses the work identity
