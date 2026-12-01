@@ -22,6 +22,10 @@
     };
   };
 
+  # Personal-only skills: `orchestrate` (Neon does the work, Vibe reviews)
+  # sends code to Google and Mistral, so it never reaches the work Mac.
+  dotfiles.claude.skills = [ ../../../system/claude-personal/skills ];
+
   dotfiles.claude.settings = {
     # The Bash sandbox (macOS Seatbelt). Sandbox paths are plain absolute or
     # ~/ — not the // form permission rules use. Builds still need their

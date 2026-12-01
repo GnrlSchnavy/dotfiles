@@ -202,6 +202,16 @@ the full lint, gitleaks on the staged changes included, before anything
 is pushed to this public repo. Without the variable (a session older than
 the rebuild) the hook refuses the commit; start a new session.
 
+### Orchestrate skill
+
+`system/claude-personal/skills/orchestrate/`, added to
+`dotfiles.claude.skills` by `profiles/personal/claude.nix`. When you ask
+Claude to orchestrate a task from a T3 Code thread, it plans and judges
+while Neon (Gemini via Antigravity) does the work and Vibe (Mistral)
+reviews it, behind fixed gates (approved proposal → Neon → `openspec
+validate --strict` + tests + lint → Vibe → archive → PR). Personal only:
+it sends code to Google and Mistral.
+
 ### Vault skills
 
 [`nix/profiles/personal/vault.nix`](../nix/profiles/personal/vault.nix)

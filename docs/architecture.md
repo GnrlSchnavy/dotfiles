@@ -196,6 +196,7 @@ nix/
 Repo root also holds the symlink *sources*: `editors/.ideavimrc`,
 `system/.claude/` (settings snapshot, global `CLAUDE.md`, agents,
 commands, skills), `system/claude-work/` (work hooks + Ahold overlay),
+`system/claude-personal/` (personal-only skills: `orchestrate`),
 and `system/bin/` (settings merge, `claude-git-ssh`, `cc-tooling`).
 
 ## Shared vs profile vs host: the decision rule

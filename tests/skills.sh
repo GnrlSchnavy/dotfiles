@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
-# Checks every skill in system/.claude/skills/: its `allowed-tools` (run
-# without asking) never include Bash, Write or Edit unscoped. Skills read
-# untrusted notes, so a bare `Bash` would hand any command a free pass.
+# Checks every skill in system/.claude/skills/ and system/claude-personal/skills/:
+# its `allowed-tools` (run without asking) never include Bash, Write or Edit
+# unscoped. Skills read untrusted notes, so a bare `Bash` would hand any
+# command a free pass.
 set -u
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 failed=0
 
-for f in "$repo"/system/.claude/skills/*/SKILL.md; do
+for f in "$repo"/system/.claude/skills/*/SKILL.md "$repo"/system/claude-personal/skills/*/SKILL.md; do
+  [ -f "$f" ] || continue # a glob that matched nothing
   skill="$(basename "$(dirname "$f")")"
   tools="$(awk 'NR == 1 && $0 != "---" { exit } NR > 1 && $0 == "---" { exit } NR > 1' "$f" |
     sed -n 's/^allowed-tools: *//p')"
