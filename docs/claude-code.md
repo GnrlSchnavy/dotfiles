@@ -165,9 +165,10 @@ them off in `/sandbox` lasts until the next rebuild. Bash prompts stay
 as they were (`autoAllowBashIfSandboxed: false`, only written when
 unset).
 
-Sandboxed commands can write only to the project folder, `$TMPDIR` and
-`~/.cache/claude-sandbox`, and reach without asking only Maven Central,
-Gradle, npm, the k3s API, the Cloudflare API, `github.com`,
+Sandboxed commands can write only to the project folder, `$TMPDIR`,
+`~/.cache/claude-sandbox` and `~/projects/template-flux` (the homelab's
+GitOps repo, edited from other projects' sessions), and reach without
+asking only Maven Central, Gradle, npm, the k3s API, the Cloudflare API, `github.com`,
 `api.github.com` and `gitlab.com` (other hosts prompt per domain). Builds in the sandbox get their own npm,
 Gradle and Maven caches there (`~/.zshenv` sets `npm_config_cache`,
 `GRADLE_USER_HOME`, `MAVEN_USER_HOME` and `maven.repo.local` when
@@ -299,7 +300,7 @@ every machine: a [Colima](https://github.com/abiosoft/colima) VM is
 Testcontainers and Claude Code all use it.
 
 - **The VM** — Colima's `default` profile, started at login by a
-  launchd agent (`colima-default`): 4 CPUs, 3 GB RAM, 60 GB disk (vz,
+  launchd agent (`colima-default`): 4 CPUs, 6 GB RAM, 60 GB disk (vz,
   virtiofs). Its only mount is `~/projects`, writable, replacing
   Colima's default mount of all of `$HOME`. `colima.yaml` is a store
   symlink, which is safe because the agent starts Colima with

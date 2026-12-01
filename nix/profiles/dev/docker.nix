@@ -46,8 +46,9 @@ in
       # than relying on how Colima fills in keys a colima.yaml leaves out.
       settings = {
         cpu = 4;
-        # The Linux page cache makes the VM look full; 3 GB is plenty.
-        memory = 3;
+        # The Linux page cache makes the VM look full; 6 GB gives headroom for
+        # concurrent Docker-heavy test jobs.
+        memory = 6;
         disk = 60;
         rootDisk = 20;
         arch = "host";

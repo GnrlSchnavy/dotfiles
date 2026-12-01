@@ -174,11 +174,12 @@ jobs:
             "$s" >/dev/null || fail "$s lacks the secret read-denies"
           jq -e '.sandbox.enabled == true and .sandbox.allowUnsandboxedCommands == false' \
             "$s" >/dev/null || fail "$s doesn't force the Bash sandbox"
-          jq -e --arg c "$HOME/.cache/claude-sandbox" '.sandbox.filesystem.allowWrite == [$c]' \
-            "$s" >/dev/null || fail "$s: the sandbox may write outside its own caches"
+          c="$HOME/.cache/claude-sandbox"
 
           case "$HOST" in
             ci) # personal profile: Max with the Bash sandbox, vault skills, firewall
+              jq -e --arg c "$c" '(.sandbox.filesystem.allowWrite | sort) == ([$c, "~/projects/template-flux"] | sort)' \
+                "$s" >/dev/null || fail "$s: the sandbox may write outside its caches and template-flux"
               fw=/usr/libexec/ApplicationFirewall/socketfilterfw
               sudo "$fw" --getglobalstate | grep -q enabled || fail "the application firewall is off"
               sudo "$fw" --getstealthmode | grep -qiE 'enabled|is on' || fail "stealth mode is off"
@@ -191,6 +192,8 @@ jobs:
               if grep -rq '@VAULT@' ~/.claude/skills/; then fail "vault path not filled in the skills"; fi
               ;;
             ci-work) # work profile: gateway check, overlay, cc-work, AKS tools
+              jq -e --arg c "$c" '.sandbox.filesystem.allowWrite == [$c]' \
+                "$s" >/dev/null || fail "$s: the sandbox may write outside its own caches"
               hook=~/.claude/hooks/gateway-check.sh
               [ -x "$hook" ] || fail "$hook is not executable"
               jq -e --arg h "$hook" '[.hooks.PreToolUse[].hooks[].command] | index($h)' \
