@@ -18,6 +18,7 @@
     ./mise.nix
     ./secrets.nix
     ./claude-code.nix
+    ./agent-workflow.nix
     ./codemem.nix
     ./ssh.nix
     ./sandbox-git.nix

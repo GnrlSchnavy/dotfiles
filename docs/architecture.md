@@ -128,7 +128,7 @@ never reach the personal Max login. Shared modules declare the options
 
 ```
 nix/
-├── flake.nix              # inputs + hostModules/mkDarwin/mkNvim + hosts attrset
+├── flake.nix              # inputs (+ nixpkgs-unstable for OpenSpec, mattpocock-skills) + hostModules/mkDarwin/mkNvim + hosts
 ├── flake.lock             # pinned input versions
 ├── lint-tools.nix         # scripts/lint.sh's tools (dev shell + personal Claude sandbox)
 ├── statix.toml            # statix lint config
@@ -136,7 +136,7 @@ nix/
 │   ├── README.md
 │   ├── dev/               # every machine
 │   │   ├── default.nix    # module lists
-│   │   ├── homebrew.nix   # dev casks (IDEs, browsers, Claude, Wispr Flow); brews flux, pass-cli, opencode, openspec
+│   │   ├── homebrew.nix   # dev casks (IDEs, browsers, Claude, Wispr Flow); brews flux, pass-cli, opencode
 │   │   ├── packages.nix   # nixpkgs CLI tools (git, jq, kubectl, helm, gh, …)
 │   │   ├── docker.nix     # Colima default profile, DOCKER_HOST, docker CLI
 │   │   └── alfred.nix     # Cmd-Space: Spotlight's shortcut off, Alfred's hotkey on
@@ -183,6 +183,7 @@ nix/
 │   ├── ssh.nix            # dotfiles.ssh.{vault,gitVault,hosts}; Proton Pass SSH agents, ~/.ssh/config
 │   ├── sandbox-git.nix    # git push/pull from the Bash sandbox via the git-keys agent
 │   ├── claude-code.nix    # dotfiles.claude.{settings,instructions,skills}; settings merge; agents/commands/skills links
+│   ├── agent-workflow.nix # OpenSpec CLI + generated skills (nixpkgs-unstable), Matt Pocock's skills; telemetry off
 │   ├── codemem.nix        # dotfiles.codemem.{lane,observer}; observer config, lane dir, plugin
 │   └── backup.nix         # launchd agent: scripts/backup.sh weekly (Mondays 12:00)
 └── nixvim/config/         # Neovim module (NOT a flake), built per host by mkNvim

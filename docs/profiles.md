@@ -62,6 +62,13 @@ Not a profile: `nix/modules/` and `nix/home/` apply to every host.
   the repo's pre-commit lint.
 - **Secrets** (`home/secrets.nix`): `pass-check`, `pass-get`,
   `pass-render` around Proton Pass ([secrets.md](secrets.md)).
+- **Agent workflow** (`home/agent-workflow.nix`): the OpenSpec CLI
+  (2.x, from nixpkgs-unstable) and its skills (`/openspec`,
+  `/openspec-propose`, `-apply-change`, `-archive-change`, …), and twelve
+  of Matt Pocock's skills (`grilling`, `/grill-with-docs`, `tdd`,
+  `diagnosing-bugs`, `domain-modeling`, …), all pinned in the flake. The
+  global `CLAUDE.md` says when to use which ([agent-workflow.md](agent-workflow.md)).
+  `OPENSPEC_TELEMETRY=0` and `DO_NOT_TRACK=1` everywhere.
 - **Claude Code plumbing** (`home/claude-code.nix`): one config dir,
   `~/.claude`; the shared subagents (planner, architect, developer,
   reviewer, closer and ~30 specialists) and commands (`/flow`,
@@ -106,7 +113,7 @@ From Homebrew, each for a stated reason (`homebrew.nix`):
 |---|---|
 | `fluxcd/tap/flux` | official tap; tracks the cluster's controller releases |
 | `protonpass/tap/pass-cli` | official tap; brew owns its updates |
-| `opencode`, `openspec` | release about weekly; stable nixpkgs lags. On the client Mac too, by choice; there OpenCode is outside the DevAI gateway, so point it only at providers the client allows |
+| `opencode` | releases about weekly; stable nixpkgs lags. On the client Mac too, by choice; there OpenCode is outside the DevAI gateway, so point it only at providers the client allows |
 
 ### Alfred on Cmd-Space
 
