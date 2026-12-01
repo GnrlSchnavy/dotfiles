@@ -299,7 +299,7 @@ every machine: a [Colima](https://github.com/abiosoft/colima) VM is
 Testcontainers and Claude Code all use it.
 
 - **The VM** — Colima's `default` profile, started at login by a
-  launchd agent (`colima-default`): 4 CPUs, 3 GB RAM, 60 GB disk (vz,
+  launchd agent (`colima-default`): 4 CPUs, 6 GB RAM, 60 GB disk (vz,
   virtiofs). Its only mount is `~/projects`, writable, replacing
   Colima's default mount of all of `$HOME`. `colima.yaml` is a store
   symlink, which is safe because the agent starts Colima with
