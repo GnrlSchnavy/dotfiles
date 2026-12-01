@@ -69,6 +69,16 @@ in
       };
       credential."https://github.com".helper = "${gitCredentialHelper}";
       credential."https://gitlab.com".helper = "${gitCredentialHelper}";
+      # The hub has no SSH keys: rewrite SSH-style remotes (as cloned on the
+      # Macs) to HTTPS so they reach the token credential helper unchanged.
+      url."https://github.com/".insteadOf = [
+        "git@github.com:"
+        "ssh://git@github.com/"
+      ];
+      url."https://gitlab.com/".insteadOf = [
+        "git@gitlab.com:"
+        "ssh://git@gitlab.com/"
+      ];
       init.defaultBranch = "main";
       pull.rebase = true;
       push.autoSetupRemote = true;
