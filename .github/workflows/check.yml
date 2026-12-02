@@ -81,6 +81,13 @@ jobs:
           [ ! -e result/home-files/.claude/skills/vault-today ] \
             || fail "vault-today must not be in the hub activation package"
 
+          gitconfig=result/home-files/.config/git/config
+          for host in github.com gitlab.com; do
+            git config --file "$gitconfig" --get-all "url.https://$host/.insteadOf" \
+              | grep -qxF "git@$host:" \
+              || fail "hub git config must rewrite git@$host: to HTTPS"
+          done
+
   # One fresh install per role: `ci` mirrors m5 (dev + personal), `ci-work`
   # the work Mac (dev + work). They run in parallel.
   fresh-install:

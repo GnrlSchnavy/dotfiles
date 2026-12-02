@@ -44,7 +44,9 @@ not a nix-darwin host, so it lives outside `nix/hosts/`. It configures
 the always-on T3 Code server pod on the homelab k3s cluster (user
 `agent`, `/home/agent`) with the shared Claude Code plumbing, the agent
 workflow, the `orchestrate` skill, and a personal HTTPS git setup backed
-by scoped environment tokens (`GITHUB_TOKEN`, `GITLAB_TOKEN`). Its
+by scoped environment tokens (`GITHUB_TOKEN`, `GITLAB_TOKEN`); SSH-style
+GitHub and GitLab remotes are rewritten to HTTPS, since the hub has no
+SSH keys. Its
 activation package is built in CI and baked into the hub's container
 image.
 
