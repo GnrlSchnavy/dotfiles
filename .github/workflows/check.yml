@@ -81,6 +81,11 @@ jobs:
           [ ! -e result/home-files/.claude/skills/vault-today ] \
             || fail "vault-today must not be in the hub activation package"
 
+          for tool in gh glab kubectl kustomize kubeseal kubeconform yamllint gitleaks; do
+            [ -x "result/home-path/bin/$tool" ] \
+              || fail "$tool missing from the hub's packages"
+          done
+
           gitconfig=result/home-files/.config/git/config
           for host in github.com gitlab.com; do
             git config --file "$gitconfig" --get-all "url.https://$host/.insteadOf" \

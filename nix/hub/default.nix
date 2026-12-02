@@ -44,9 +44,19 @@ in
     stateVersion = "25.11";
 
     # gh reads GH_TOKEN/GITHUB_TOKEN and glab reads GITLAB_TOKEN from the env.
+    # The Kubernetes tools are for offline work on GitOps repos (template-flux):
+    # build, lint, schema-check, seal with the repo's public cert, scan for
+    # secrets. The hub has no cluster credentials and its network policy
+    # blocks the API, so kubectl here never reaches the cluster.
     packages = [
       pkgs.gh
       pkgs.glab
+      pkgs.kubectl
+      pkgs.kustomize
+      pkgs.kubeseal
+      pkgs.kubeconform
+      pkgs.yamllint
+      pkgs.gitleaks
     ];
   };
 

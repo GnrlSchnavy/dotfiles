@@ -46,7 +46,9 @@ the always-on T3 Code server pod on the homelab k3s cluster (user
 workflow, the `orchestrate` skill, and a personal HTTPS git setup backed
 by scoped environment tokens (`GITHUB_TOKEN`, `GITLAB_TOKEN`); SSH-style
 GitHub and GitLab remotes are rewritten to HTTPS, since the hub has no
-SSH keys. Its
+SSH keys. It also carries offline Kubernetes tools (`kubectl`,
+`kustomize`, `kubeseal`, `kubeconform`, `yamllint`, `gitleaks`) for
+GitOps repos; it has no cluster access. Its
 activation package is built in CI and baked into the hub's container
 image.
 
