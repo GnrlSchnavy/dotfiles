@@ -169,6 +169,7 @@ After any edit: `git add` the change (flakes need it staged) and rebuild.
 │                                 commands, skills (home/claude-code.nix + profiles)
 ├── system/claude-work/        ← work profile: hooks + Ahold CLAUDE.md overlay
 ├── system/claude-personal/    ← personal profile: the orchestrate skill
+├── system/claude-hub/         ← hub: CLAUDE.md overlay (CI as the test runner)
 ├── system/bin/                ← settings merge, claude-git-ssh, cc-tooling
 │
 ├── .github/workflows/check.yml ← Linux eval + tests, then fresh-install CI

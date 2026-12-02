@@ -88,7 +88,7 @@ post-install step.
 | Work hooks + Ahold `CLAUDE.md` overlay | `system/claude-work/` ([docs/claude-code.md](docs/claude-code.md#work-profile)) |
 | Agent workflow: OpenSpec + Matt Pocock's skills (pinned), the global Workflow rule; specialist agents | `nix/home/agent-workflow.nix`, `system/.claude/CLAUDE.md`, `system/.claude/agents/` ([docs/agent-workflow.md](docs/agent-workflow.md)) |
 | Per-client agents/rules | private per-client repo + `cc-tooling` ([docs/client-tooling.md](docs/client-tooling.md)) |
-| Hub (Linux home-manager config for the T3 hub pod: Claude Code, agent workflow, `orchestrate`, HTTPS token git) | `nix/hub/default.nix` ([docs/hosts.md](docs/hosts.md#the-hub-not-a-darwin-host), [docs/claude-code.md](docs/claude-code.md#hub-linux)) |
+| Hub (Linux home-manager config for the T3 hub pod: Claude Code, agent workflow, `orchestrate`, HTTPS token git; CI-as-test-runner overlay) | `nix/hub/default.nix`, `system/claude-hub/` ([docs/hosts.md](docs/hosts.md#the-hub-not-a-darwin-host), [docs/claude-code.md](docs/claude-code.md#hub-linux)) |
 | Neovim (NixVim) | `nix/nixvim/config/` — built per-host by `mkNvim` in `nix/flake.nix`; it is **not** a standalone flake |
 | Flake inputs / host registration | `nix/flake.nix` |
 

@@ -68,6 +68,10 @@ in
   # Personal `orchestrate` skill only — no vault skills and no codemem lane.
   dotfiles.claude.skills = [ ../../system/claude-personal/skills ];
 
+  # No Docker on the hub: Docker-backed tests run in the repo's CI, which
+  # the agents push to and read themselves (glab/gh with the env tokens).
+  dotfiles.claude.instructions = [ ../../system/claude-hub/hub.md ];
+
   # Personal git identity (same as nix/home/git.nix) without macOS/Proton Pass
   # SSH pieces. Remotes use HTTPS authenticated through scoped env tokens.
   programs.git = {

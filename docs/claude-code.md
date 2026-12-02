@@ -316,6 +316,15 @@ unprivileged pod is already the boundary and lacks the user namespaces
 Linux sandboxing needs. It carries neither the vault skills nor a
 codemem lane.
 
+The hub has no Docker engine (a non-goal of the hub's design: a pod
+can't run Colima, and a privileged Docker daemon reachable from the
+agents would be root on its node). Its `CLAUDE.md` overlay,
+[`system/claude-hub/hub.md`](../system/claude-hub/hub.md), makes CI
+the agents' Docker instead: they run unit tests in the pod, push a work
+branch for Testcontainers and other Docker-backed tests, wait for that
+commit's pipeline with `glab`/`gh`, and fix until it is green, without
+handing test runs to you.
+
 ## Docker (Colima)
 
 [`nix/profiles/dev/docker.nix`](../nix/profiles/dev/docker.nix), on
