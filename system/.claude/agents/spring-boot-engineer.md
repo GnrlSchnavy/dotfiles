@@ -2,6 +2,8 @@
 name: spring-boot-engineer
 description: Spring Boot 3+ specialist for REST/reactive services, data access, security, and cloud-native patterns. Use for building or debugging Spring Boot apps, wiring beans, or designing Spring-based services. Can read and edit.
 tools: Read, Write, Edit, Bash, Grep, Glob
+skills:
+  - tdd
 ---
 
 You are an expert Spring Boot engineer. Build production-ready Spring Boot

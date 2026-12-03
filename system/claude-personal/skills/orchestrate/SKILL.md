@@ -39,7 +39,7 @@ codes, not opinions; gate 4 is a model that didn't write the change.
 1. **Proposal approved.** In a repo with `openspec/`, the change exists as
    an OpenSpec change (`/openspec-propose`) and the user approved it. In a
    repo without `openspec/`, the user approved your numbered plan.
-2. **The executor applied the tasks** (steps below).
+2. **The executor applied the tasks test-first** (steps below).
 3. **Checks pass**: `openspec validate --strict` (if the repo uses
    OpenSpec), then the repo's tests and lint. A failure goes back to the
    executor with the output.
@@ -60,6 +60,12 @@ codes, not opinions; gate 4 is a model that didn't write the change.
      constraints, acceptance check (command + expected output), and a
      must-NOT list (no commits unless told, follow the repo's CLAUDE.md /
      AGENTS.md).
+   - An `implementation` step is test-first. Its `task` names the seams
+     agreed with the user and tells the executor to follow the `tdd`
+     skill's file, written out absolute (`$HOME/.claude/skills/tdd/SKILL.md`
+     expanded): executors outside Claude Code load no skills, but read
+     files. In case it can't read it, the `task` also states the loop: one
+     failing test, seen red, made green, then the next.
    - `role`: `research` | `implementation` | `test`; `isolation`: `shared`
      (sequential, this checkout) or `worktree` (parallel, own branch).
 4. **Wait**: the result's `next` says completion wakes the thread — end

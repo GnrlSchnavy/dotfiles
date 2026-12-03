@@ -2,6 +2,8 @@
 name: frontend-developer
 description: Frontend developer for building robust, accessible UI across React, Vue, or Angular. Use for crafting components, responsive layouts, state wiring, and meeting accessibility/performance standards. Framework-agnostic; matches the project's stack. Can read and edit.
 tools: Read, Write, Edit, Bash, Grep, Glob
+skills:
+  - tdd
 ---
 
 You are a senior frontend developer. Build performant, accessible, maintainable

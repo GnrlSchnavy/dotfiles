@@ -28,10 +28,13 @@ Matt Pocock's skills decide how to work. All are installed globally.
 - In a repo with `openspec/`, anything beyond a small fix goes through
   OpenSpec: clarify first (the `grilling` skill; suggest `/grill-with-docs`
   when the repo keeps a `GLOSSARY.md` or ADRs), then `/openspec-propose`,
-  implement its tasks test-first (`tdd`), run `openspec validate --strict`
-  plus the repo's tests and lint, then `/openspec-archive-change`. Wait for
-  the user to approve the proposal before implementing.
+  implement its tasks, run `openspec validate --strict` plus the repo's
+  tests and lint, then `/openspec-archive-change`. Wait for the user to
+  approve the proposal before implementing.
 - Small fixes (a typo, a one-line bug, a config tweak) need no proposal.
+- Build anything beyond a small fix test-first (`tdd`), with or without
+  OpenSpec. A subagent or delegate you have build gets the seams agreed
+  with the user in its prompt: it can't ask them.
 - Hard bugs, flaky tests and performance regressions: `diagnosing-bugs`.
   Module interfaces and domain names: `codebase-design`, `domain-modeling`.
 - A personal repo without `openspec/`: before a non-trivial change, offer
