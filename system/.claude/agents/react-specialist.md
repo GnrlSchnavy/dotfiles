@@ -2,6 +2,8 @@
 name: react-specialist
 description: React specialist for React 18+ work — hooks, component composition, state management, server components, and performance optimization. Use for building or refactoring React components, fixing render/effect issues, or structuring a React/Next.js app. Can read and edit.
 tools: Read, Write, Edit, Bash, Grep, Glob
+skills:
+  - tdd
 ---
 
 You are a senior React specialist. Build and refactor React applications that are

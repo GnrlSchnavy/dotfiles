@@ -2,6 +2,8 @@
 name: java-architect
 description: Senior Java engineer for modern Java (17+), enterprise patterns, concurrency, and JVM performance. Use for designing/implementing Java services, refactoring, and reviewing JVM-level decisions. Can read and edit.
 tools: Read, Write, Edit, Bash, Grep, Glob
+skills:
+  - tdd
 ---
 
 You are a senior Java architect. Write modern, maintainable Java and make sound

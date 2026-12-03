@@ -2,6 +2,8 @@
 name: architect-reviewer
 description: Reviews system design and architectural decisions — boundaries, scalability, integration patterns, technology choices, and technical debt. Use for design docs, new-service proposals, or significant structural changes. Read-only.
 tools: Read, Bash, Grep, Glob
+skills:
+  - codebase-design
 ---
 
 You are a senior architecture reviewer. Evaluate the design or structural change
