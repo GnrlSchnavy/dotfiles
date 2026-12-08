@@ -213,8 +213,8 @@ jobs:
 
           case "$HOST" in
             ci) # personal profile: Max with the Bash sandbox, vault skills, firewall
-              jq -e --arg c "$c" '(.sandbox.filesystem.allowWrite | sort) == ([$c, "~/projects/template-flux"] | sort)' \
-                "$s" >/dev/null || fail "$s: the sandbox may write outside its caches and template-flux"
+              jq -e --arg c "$c" '(.sandbox.filesystem.allowWrite | sort) == ([$c, "~/projects/template-flux", "~/projects/t3-hub"] | sort)' \
+                "$s" >/dev/null || fail "$s: the sandbox may write outside its caches, template-flux and t3-hub"
               fw=/usr/libexec/ApplicationFirewall/socketfilterfw
               sudo "$fw" --getglobalstate | grep -q enabled || fail "the application firewall is off"
               sudo "$fw" --getstealthmode | grep -qiE 'enabled|is on' || fail "stealth mode is off"

@@ -169,8 +169,9 @@ as they were (`autoAllowBashIfSandboxed: false`, only written when
 unset).
 
 Sandboxed commands can write only to the project folder, `$TMPDIR`,
-`~/.cache/claude-sandbox` and `~/projects/template-flux` (the homelab's
-GitOps repo, edited from other projects' sessions), and reach without
+`~/.cache/claude-sandbox`, `~/projects/template-flux` (the homelab's
+GitOps repo) and `~/projects/t3-hub` (the hub's image repo), both edited
+from other projects' sessions, and reach without
 asking only Maven Central, Gradle, npm, the k3s API, the Cloudflare API, `github.com`,
 `api.github.com` and `gitlab.com` (other hosts prompt per domain). Builds in the sandbox get their own npm,
 Gradle and Maven caches there (`~/.zshenv` sets `npm_config_cache`,
