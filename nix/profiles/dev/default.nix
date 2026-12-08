@@ -9,5 +9,6 @@
   homeModules = [
     ./docker.nix
     ./alfred.nix
+    ./ghostty.nix
   ];
 }

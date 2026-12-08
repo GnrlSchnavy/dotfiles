@@ -38,7 +38,7 @@
       "claude-code"
       "intellij-idea"
       "visual-studio-code"
-      "warp"
+      "ghostty"
     ];
 
     # CLI tools come from nixpkgs (packages.nix); these stay in Homebrew

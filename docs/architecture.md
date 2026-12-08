@@ -139,7 +139,8 @@ nix/
 │   │   ├── homebrew.nix   # dev casks (IDEs, browsers, Claude, Wispr Flow); brews flux, pass-cli, opencode
 │   │   ├── packages.nix   # nixpkgs CLI tools (git, jq, kubectl, helm, gh, …)
 │   │   ├── docker.nix     # Colima default profile, DOCKER_HOST, docker CLI
-│   │   └── alfred.nix     # Cmd-Space: Spotlight's shortcut off, Alfred's hotkey on
+│   │   ├── alfred.nix     # Cmd-Space: Spotlight's shortcut off, Alfred's hotkey on
+│   │   └── ghostty.nix    # Ghostty config: Catppuccin, padding, keybinds
 │   ├── personal/          # m5
 │   │   ├── default.nix
 │   │   ├── homebrew.nix   # personal apps (Proton, Signal, Slack, Steam, …)
