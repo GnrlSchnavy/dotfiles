@@ -107,6 +107,14 @@ The pre-commit hook in `.githooks/` runs it before every commit in
 either dotfiles clone (`core.hooksPath`, set by the host's `git.nix`);
 CI runs it too. Skip it once with `git commit --no-verify`.
 
+## `ci-retry-starved.sh`
+
+CI only: `.github/workflows/retry-starved.yml` calls it when a
+fresh-install run fails, to re-run the jobs GitHub cancelled because no
+hosted runner picked them up — and only when that is the run's sole
+failure. See [`docs/ci.md`](../docs/ci.md#starved-jobs-are-re-run-once);
+`tests/ci-retry.sh` covers it.
+
 ## When to use which
 
 | Scenario | Script |
