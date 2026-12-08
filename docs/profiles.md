@@ -97,7 +97,7 @@ Not a profile: `nix/modules/` and `nix/home/` apply to every host.
 | Communication | `signal`, `slack`, `whatsapp` |
 | Networking | `tailscale-app` (the homelab, on a personal Mac) |
 | Dictation | `wispr-flow` (cloud transcription — dictated audio goes to Wispr's servers; on the client Mac too, by choice) |
-| Development | `intellij-idea`, `visual-studio-code`, `warp`, `claude` (desktop app), `claude-code` |
+| Development | `intellij-idea`, `visual-studio-code`, `ghostty`, `claude` (desktop app), `claude-code` |
 
 ### CLI tools
 
@@ -140,6 +140,23 @@ only Docker engine — there is no Docker Desktop.
 - `colima status`, `colima stop` / `colima start`; log in
   `~/.local/state/colima/default.log`. Details:
   [claude-code.md](claude-code.md#docker-colima).
+
+### Ghostty
+
+`ghostty.nix` writes `~/.config/ghostty/config` (home-manager's
+`programs.ghostty`; the app itself is the cask): Catppuccin Latte/Mocha
+following the system appearance, 14px padding, a steady block cursor,
+shell integration with SSH env forwarding, and Shift-Enter as its own key.
+
+- It is a read-only store symlink: change it in `ghostty.nix` and
+  rebuild, then reload in Ghostty (Cmd-Shift-,).
+- No `font-family`: Ghostty embeds JetBrains Mono and the Nerd Font
+  symbols, so no patched font is installed.
+- Keep `~/Library/Application Support/com.mitchellh.ghostty/` free of
+  `config`/`config.ghostty`: macOS loads that folder after
+  `~/.config/ghostty/` and it overrides the Nix config. Ghostty writes a
+  comment-only template there if it starts with no config at all (before
+  the first rebuild); delete it.
 
 ## `personal` — m5
 

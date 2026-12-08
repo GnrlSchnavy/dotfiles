@@ -135,8 +135,6 @@ Consequences:
 
 - Docker Desktop was replaced by Colima (October 2026). After the first
   rebuild without it, the cask is zapped; Colima's VM is separate.
-- `warp` is the **Warp terminal**; the Cloudflare VPN cask is
-  `cloudflare-warp`. Don't confuse them.
 - nvim is not in any `packages.nix` — it's injected per-host by
   `mkNvim` in `nix/flake.nix`.
 - `nixpkgs.config.allowUnfree = true` is set once in
