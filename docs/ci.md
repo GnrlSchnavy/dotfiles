@@ -14,16 +14,19 @@ on every push/PR to `master` (plus manual dispatch). Two jobs:
    formula Homebrew has disabled — the fresh install drops casks, so it
    can't catch those), and
    [`tests/run.sh`](../tests/run.sh): the gateway-check fixtures, the
-   subagent-definition check, the `cc-tooling` and settings-merge tests,
-   and the doc-drift check (the architecture map matches `nix/`, and
-   `docs/profiles.md` names every app and brew the profiles declare).
+   starved-job retry fixtures, the subagent-definition check, the
+   `cc-tooling` and settings-merge tests, and the doc-drift check (the
+   architecture map matches `nix/`, and `docs/profiles.md` names every
+   app and brew the profiles declare).
 2. **`fresh-install`** (macOS, needs `checks`) — runs `setup.sh`
    itself, once per role in parallel: against the `ci` host (m5's
    profiles) and the `ci-work` host (the work Mac's), each on a
    GitHub-hosted `xcode-27` runner: macOS 27 on Apple Silicon, in
    public preview (~10–15 min). GitHub names macOS images after their
-   Xcode version now; `macos-26` is the GA fallback if the preview
-   image queues or misbehaves. Described below.
+   Xcode version now. A job the preview pool never picks up is re-run
+   once on its own ([below](#starved-jobs-are-re-run-once)); `macos-26`
+   is the GA fallback if the image keeps queueing or misbehaves.
+   Described below.
 
 ## What the fresh-install job does
 
@@ -88,6 +91,27 @@ on every push/PR to `master` (plus manual dispatch). Two jobs:
 - [Dependabot](../.github/dependabot.yml) proposes updates for the
   GitHub Actions, which are pinned to commit SHAs (the version is in the
   trailing comment).
+
+## Starved jobs are re-run once
+
+GitHub cancels a job that no hosted runner picks up within ~15 min:
+no steps run, and its annotation reads "The job was not acquired by
+Runner of type hosted even after multiple attempts". The preview
+`xcode-27` pool is small, so now and then a fresh-install leg starves
+(twice in ~16 runs by December 2026) and its required check goes red
+without having tested anything.
+
+[`retry-starved.yml`](../.github/workflows/retry-starved.yml) runs when
+a `check.yml` run fails and calls
+[`scripts/ci-retry-starved.sh`](../scripts/ci-retry-starved.sh), which
+re-runs the starved job (several starved: the whole run). It does
+nothing when anything else failed, or for a run a newer push cancelled
+(those conclude `cancelled`, not `failure`). Only on the first attempt:
+a re-run that starves again is yours to re-run (the job's Re-run
+button). `tests/ci-retry.sh` covers these cases against a stub `gh`.
+
+It runs from `master`'s copy of the workflow (`workflow_run`), with a
+token that may re-run jobs (`actions: write`), on `master`'s checkout.
 
 ## `master` is protected
 

@@ -1,0 +1,42 @@
+name: retry starved jobs
+
+# GitHub cancels a job that no hosted runner picks up within ~15 min ("The
+# job was not acquired by Runner of type hosted even after multiple
+# attempts"). The fresh-install jobs run on the macOS 27 image (xcode-27),
+# in public preview with a small pool, so now and then one starves and its
+# required check goes red without having run. This re-runs the starved jobs
+# once, and only when starvation is the run's sole failure:
+# scripts/ci-retry-starved.sh decides, tests/ci-retry.sh pins how.
+#
+# workflow_run always runs this file as it is on master, on master's
+# checkout: no PR code runs with the write token.
+on:
+  workflow_run:
+    workflows: [fresh-install test]
+    types: [completed]
+
+permissions:
+  actions: write # re-run jobs
+  checks: read # read the jobs' annotations
+  contents: read
+
+jobs:
+  retry:
+    # A starved run concludes `failure`; one superseded by a newer push
+    # (cancel-in-progress) `cancelled`. Only the first attempt: a re-run
+    # that starves again is left to a person.
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Re-run jobs no runner picked up
+        run: scripts/ci-retry-starved.sh "$RUN_ID" "$RUN_ATTEMPT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}

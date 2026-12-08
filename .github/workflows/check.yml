@@ -12,8 +12,9 @@ name: fresh-install test
 # to ~10-15 min while still exercising the full path. The runner is
 # macOS 27 on Apple Silicon, like the real host. GitHub now names macOS
 # images after their Xcode version, so the macOS 27 image is `xcode-27`
-# (public preview). If it queues or misbehaves, `macos-26` is the GA
-# fallback.
+# (public preview). A job its small pool never picks up is re-run once by
+# retry-starved.yml; if it keeps queueing or misbehaves, `macos-26` is the
+# GA fallback.
 
 # No path filters: master's ruleset requires these checks, and a filtered-out
 # PR would never report them. Docs changes need the gitleaks scan and the
