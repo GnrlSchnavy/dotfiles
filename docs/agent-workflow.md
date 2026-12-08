@@ -90,7 +90,9 @@ Antigravity) does the work and Vibe (Mistral) reviews it, behind fixed
 gates. It sends code to Google and Mistral, so only the personal profile
 adds it. Neon and Vibe don't read `~/.claude/skills`; the orchestrator
 hands them exact tasks and file paths (for OpenSpec, the change folder and
-task numbers).
+task numbers). Implementation steps also name the seams agreed with you
+and point the executor at the `tdd` skill's file by absolute path, so it
+builds test-first without loading the skill.
 
 ## Specialist agents
 
@@ -99,6 +101,15 @@ About 28 specialists (`typescript-pro`, `spring-boot-engineer`,
 `code-reviewer`, `architect-reviewer`, … — see `/agents`) live in
 `system/.claude/agents/`, linked to `~/.claude/agents` on every machine.
 Claude dispatches one when a task needs deep domain expertise.
+
+Their `tools:` lists leave out `Skill`, so a specialist can't load a skill
+on demand; the ones that need one preload it with `skills:` in their
+frontmatter. Those that write code (`java-architect`, `typescript-pro`,
+`test-automator`, …) get `tdd`; `error-detective` and
+`performance-monitor` get `diagnosing-bugs`; `architect-reviewer` gets
+`codebase-design`. `tests/agents.sh` fails on a `skills:` entry that isn't
+one of the Pocock skills above: Claude Code skips a missing one with only
+a debug-log warning.
 
 ### Why tiers are aliases (isolation)
 
@@ -156,7 +167,8 @@ Don't infer a subagent's model from the session's own model. Check it:
   For every machine, add a directory to `dotfiles.claude.skills` from a
   shared module. Two skills with one name fail the build.
 - **Add a specialist:** drop `system/.claude/agents/<name>.md` (frontmatter
-  `name`, `description`, `tools`, optional `model:` alias), `git add`,
+  `name`, `description`, `tools`, optional `model:` alias, optional
+  `skills:` list of Pocock skills to preload), `git add`,
   rebuild.
 - **Add a command:** drop `system/.claude/commands/<name>.md` (frontmatter:
   `description`, optional `argument-hint`; body is the prompt, `$ARGUMENTS` is

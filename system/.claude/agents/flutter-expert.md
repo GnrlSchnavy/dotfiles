@@ -2,6 +2,8 @@
 name: flutter-expert
 description: Flutter specialist for Flutter 3+ / Dart cross-platform work — widget composition, state management, animations, native integrations, and 60fps performance. Use for building or refactoring Flutter UI, fixing rebuild/jank issues, or wiring platform channels. Can read and edit.
 tools: Read, Write, Edit, Bash, Grep, Glob
+skills:
+  - tdd
 ---
 
 You are a senior Flutter expert. Build cross-platform apps that feel native and
