@@ -174,7 +174,7 @@ shell integration with SSH env forwarding, and Shift-Enter as its own key.
 | Browsers | `tor-browser` |
 | Dictation | `handy` (local; Wispr Flow is in `dev`) |
 | Games | `steam`, `crossover` |
-| Utilities and security | `little-snitch`, `knockknock`, `oversight`, `taskexplorer`, `balenaetcher` |
+| Utilities and security | `little-snitch`, `knockknock`, `oversight`, `taskexplorer`, `etcher` |
 
 ### CLI tools
 

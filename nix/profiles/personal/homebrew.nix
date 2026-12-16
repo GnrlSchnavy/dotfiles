@@ -34,7 +34,7 @@
       "lens"
 
       # Utilities and security tools
-      "balenaetcher"
+      "etcher"
       "knockknock"
       "little-snitch"
       "oversight"
