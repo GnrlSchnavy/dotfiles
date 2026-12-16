@@ -170,7 +170,8 @@ unset).
 
 Sandboxed commands can write only to the project folder, `$TMPDIR`,
 `~/.cache/claude-sandbox`, `~/projects/template-flux` (the homelab's
-GitOps repo) and `~/projects/t3-hub` (the hub's image repo), both edited
+GitOps repo), `~/projects/t3-hub` (the hub's image repo) and
+`~/.dotfiles` (this repo, for the hub's home-manager config), all edited
 from other projects' sessions, and reach without
 asking only Maven Central, Gradle, npm, the k3s API, the Cloudflare API, `github.com`,
 `api.github.com` and `gitlab.com` (other hosts prompt per domain). Builds in the sandbox get their own npm,
