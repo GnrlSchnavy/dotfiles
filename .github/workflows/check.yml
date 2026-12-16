@@ -82,10 +82,15 @@ jobs:
           [ ! -e result/home-files/.claude/skills/vault-today ] \
             || fail "vault-today must not be in the hub activation package"
 
-          for tool in gh glab kubectl kustomize kubeseal kubeconform yamllint gitleaks; do
+          for tool in gh glab kubectl kustomize kubeseal kubeconform yamllint gitleaks claude-deepinfra; do
             [ -x "result/home-path/bin/$tool" ] \
               || fail "$tool missing from the hub's packages"
           done
+
+          # The DeepSeek launcher as built (writeShellApplication), not just
+          # the script tests/run.sh already covers.
+          CLAUDE_DEEPINFRA=result/home-path/bin/claude-deepinfra bash tests/claude-deepinfra.sh \
+            || fail "the built claude-deepinfra failed tests/claude-deepinfra.sh"
 
           gitconfig=result/home-files/.config/git/config
           for host in github.com gitlab.com; do
@@ -214,8 +219,8 @@ jobs:
 
           case "$HOST" in
             ci) # personal profile: Max with the Bash sandbox, vault skills, firewall
-              jq -e --arg c "$c" '(.sandbox.filesystem.allowWrite | sort) == ([$c, "~/projects/template-flux", "~/projects/t3-hub"] | sort)' \
-                "$s" >/dev/null || fail "$s: the sandbox may write outside its caches, template-flux and t3-hub"
+              jq -e --arg c "$c" '(.sandbox.filesystem.allowWrite | sort) == ([$c, "~/projects/template-flux", "~/projects/t3-hub", "~/.dotfiles"] | sort)' \
+                "$s" >/dev/null || fail "$s: the sandbox may write outside its caches, template-flux, t3-hub and dotfiles"
               fw=/usr/libexec/ApplicationFirewall/socketfilterfw
               sudo "$fw" --getglobalstate | grep -q enabled || fail "the application firewall is off"
               sudo "$fw" --getstealthmode | grep -qiE 'enabled|is on' || fail "stealth mode is off"

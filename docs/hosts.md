@@ -48,7 +48,9 @@ by scoped environment tokens (`GITHUB_TOKEN`, `GITLAB_TOKEN`); SSH-style
 GitHub and GitLab remotes are rewritten to HTTPS, since the hub has no
 SSH keys. It also carries offline Kubernetes tools (`kubectl`,
 `kustomize`, `kubeseal`, `kubeconform`, `yamllint`, `gitleaks`) for
-GitOps repos; it has no cluster access. Its
+GitOps repos; it has no cluster access. `claude-deepinfra` runs Claude
+Code on DeepSeek through DeepInfra for the hub's second Claude provider
+instance ([claude-code.md](claude-code.md#hub-linux)). Its
 activation package is built in CI and baked into the hub's container
 image.
 

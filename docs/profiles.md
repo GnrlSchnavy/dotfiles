@@ -174,7 +174,7 @@ shell integration with SSH env forwarding, and Shift-Enter as its own key.
 | Browsers | `tor-browser` |
 | Dictation | `handy` (local; Wispr Flow is in `dev`) |
 | Games | `steam`, `crossover` |
-| Utilities and security | `little-snitch`, `knockknock`, `oversight`, `taskexplorer`, `balenaetcher` |
+| Utilities and security | `little-snitch`, `knockknock`, `oversight`, `taskexplorer`, `etcher` |
 
 ### CLI tools
 
@@ -228,7 +228,7 @@ server URL and token from `Infra/Home Assistant`, fetched per call
 - **Bash sandbox, always on** (macOS Seatbelt). Commands can't fall back
   to running unsandboxed, even in auto mode. Allowed beyond the project:
   writes to its own build caches (`~/.cache/claude-sandbox`),
-  `~/projects/template-flux` and `~/projects/t3-hub`; network to
+  `~/projects/template-flux`, `~/projects/t3-hub` and `~/.dotfiles`; network to
   Maven Central, Gradle, npm, the k3s API, Cloudflare's API (wrangler)
   and GitHub (SSH); the Colima socket (so Claude can run `docker` and
   Testcontainers); localhost binding (tests reaching published ports).

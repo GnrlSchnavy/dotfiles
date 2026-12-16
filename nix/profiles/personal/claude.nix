@@ -62,12 +62,16 @@
         # this re-allows it there only. The Read tool stays denied. Owned
         # outright (set), so the path leaves when this line does.
         filesystem.allowRead = [ "~/.kube" ];
-        # The homelab's GitOps repo and the hub's image repo, edited and
-        # released from sessions in other projects. Lists concatenate, so
-        # this adds to the caches path in claude-code.nix.
+        # The homelab's GitOps repo, the hub's image repo and these dotfiles
+        # (the hub's home-manager config), edited and released from sessions
+        # in other projects. Lists concatenate, so this adds to the caches
+        # path in claude-code.nix. Note the dotfiles entry lets sandboxed
+        # commands change this machine's config, Claude's settings included;
+        # nothing takes effect before you review and rebuild.
         filesystem.allowWrite = [
           "~/projects/template-flux"
           "~/projects/t3-hub"
+          "~/.dotfiles"
         ];
       };
       # Declared rather than installed by hand: the first interactive session
