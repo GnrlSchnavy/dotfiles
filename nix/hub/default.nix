@@ -35,6 +35,15 @@ let
         ;;
     esac
   '';
+
+  # Claude Code on DeepSeek through DeepInfra: the Binary path of the hub's
+  # "DeepSeek (DeepInfra)" T3 provider instance. Takes the key from the
+  # pod's DEEPINFRA_API_KEY, maps every model slot to DeepSeek and drops the
+  # subscription token (see the script; tests/claude-deepinfra.sh).
+  claudeDeepinfra = pkgs.writeShellApplication {
+    name = "claude-deepinfra";
+    text = builtins.readFile ../../system/bin/claude-deepinfra.sh;
+  };
 in
 {
   home = {
@@ -49,6 +58,7 @@ in
     # secrets. The hub has no cluster credentials and its network policy
     # blocks the API, so kubectl here never reaches the cluster.
     packages = [
+      claudeDeepinfra
       pkgs.gh
       pkgs.glab
       pkgs.kubectl

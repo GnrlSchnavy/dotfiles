@@ -327,6 +327,22 @@ branch for Testcontainers and other Docker-backed tests, wait for that
 commit's pipeline with `glab`/`gh`, and fix until it is green, without
 handing test runs to you.
 
+`claude-deepinfra`
+([`system/bin/claude-deepinfra.sh`](../system/bin/claude-deepinfra.sh))
+is the Binary path of the hub's "DeepSeek (DeepInfra)" T3 provider
+instance: Claude Code on `deepseek-ai/DeepSeek-V4.1-Flash-1214` through
+DeepInfra's Anthropic-compatible API, sharing `~/.claude` with the
+subscription instance. It authenticates with the pod's
+`DEEPINFRA_API_KEY` as `ANTHROPIC_AUTH_TOKEN`, which outranks the pod's
+`CLAUDE_CODE_OAUTH_TOKEN`; maps every model slot, subagents included, to
+DeepSeek and rewrites `--model`/`--fallback-model` (DeepInfra serves an
+unmapped Claude id as the Claude model it resells, at Claude prices); and
+drops the subscription token and the raw key from what the thread's
+commands can see. No key lives in T3's settings. The model id is pinned in
+the script, so it moves with the hub's `dotfiles.rev`
+([`tests/claude-deepinfra.sh`](../tests/claude-deepinfra.sh); the hub CI
+job also runs it against the built launcher).
+
 ## Docker (Colima)
 
 [`nix/profiles/dev/docker.nix`](../nix/profiles/dev/docker.nix), on
