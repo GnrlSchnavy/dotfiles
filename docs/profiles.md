@@ -137,8 +137,10 @@ only Docker engine — there is no Docker Desktop.
 - 4 CPUs, 6 GB RAM (m5: 12 GB, `nix/hosts/m5/colima.nix`), 60 GB disk.
 - Containers see host files under **`~/projects` only** — bind-mounting
   anything outside it gives an empty directory.
-- `colima status`, `colima stop` / `colima start`; log in
-  `~/.local/state/colima/default.log`. Details:
+- `colima status`; restart (also after changing its settings):
+  `launchctl kickstart -k gui/$(id -u)/org.nix-community.home.colima-default`.
+  Not a bare `colima start`: it tries to save the read-only `colima.yaml`
+  and fails. Log in `~/.local/state/colima/default.log`. Details:
   [claude-code.md](claude-code.md#docker-colima).
 
 ### Ghostty

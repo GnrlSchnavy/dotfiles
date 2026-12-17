@@ -379,8 +379,13 @@ Testcontainers and Claude Code all use it.
 Day to day: bind mounts outside `~/projects` (including `$TMPDIR`) come
 up empty inside containers; Testcontainers copies files over the API,
 so `withCopyFileToContainer` works from anywhere. Status and recovery:
-`colima status`, `colima stop` (frees the RAM; it comes back at next
-login, or `colima start`). Log: `~/.local/state/colima/default.log`.
+`colima status`; `colima stop` frees the RAM until the next login. To
+restart it, and to apply changed settings such as its memory, kick the
+launchd agent:
+`launchctl kickstart -k gui/$(id -u)/org.nix-community.home.colima-default`.
+A bare `colima start` fails ("error writing yaml file … permission
+denied"): without the agent's `--save-config=false` it tries to save the
+store-symlinked `colima.yaml`. Log: `~/.local/state/colima/default.log`.
 Colima runs on Lima, which can break after a macOS or Colima update; a
 stop/start usually fixes it.
 
