@@ -18,6 +18,9 @@
   # nix-darwin modules unique to this host (live in this directory).
   systemModules = [ ./dock.nix ];
 
+  # home-manager modules unique to this host.
+  homeModules = [ ./colima.nix ];
+
   # nix-darwin module applied only to this host.
   module = { ... }: {
     nixpkgs.hostPlatform = "aarch64-darwin";
