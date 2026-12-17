@@ -134,7 +134,7 @@ only Docker engine — there is no Docker Desktop.
 - Colima is the active docker context; the shell also gets `DOCKER_HOST`,
   and Testcontainers gets `TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE`. Claude
   Code sessions get both through `~/.claude/settings.json`.
-- 4 CPUs, 6 GB RAM (m5: 12 GB, `nix/hosts/m5/colima.nix`), 60 GB disk.
+- 4 CPUs, 6 GB RAM, 60 GB disk. The VM holds on to memory it has used until it stops.
 - Containers see host files under **`~/projects` only** — bind-mounting
   anything outside it gives an empty directory.
 - `colima status`; restart (also after changing its settings):

@@ -353,7 +353,7 @@ every machine: a [Colima](https://github.com/abiosoft/colima) VM is
 Testcontainers and Claude Code all use it.
 
 - **The VM** — Colima's `default` profile, started at login by a
-  launchd agent (`colima-default`): 4 CPUs, 6 GB RAM (m5: 12 GB), 60 GB disk (vz,
+  launchd agent (`colima-default`): 4 CPUs, 6 GB RAM, 60 GB disk (vz,
   virtiofs). Its only mount is `~/projects`, writable, replacing
   Colima's default mount of all of `$HOME`. `colima.yaml` is a store
   symlink, which is safe because the agent starts Colima with
@@ -386,6 +386,13 @@ launchd agent:
 A bare `colima start` fails ("error writing yaml file … permission
 denied"): without the agent's `--save-config=false` it tries to save the
 store-symlinked `colima.yaml`. Log: `~/.local/state/colima/default.log`.
+
+Memory stays at 6 GB on purpose. Under vz the VM keeps every page it has
+touched until it stops (the balloon device returns nothing on current
+macOS), so a bigger VM ends up holding that much of the Mac's RAM.
+amd64 images that compile a lot under qemu emulation, like the T3 hub's,
+run out at 6 GB (12 GB worked); build those in their CI, which runs
+natively.
 Colima runs on Lima, which can break after a macOS or Colima update; a
 stop/start usually fixes it.
 

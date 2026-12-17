@@ -168,7 +168,7 @@ nix/
 │       ├── maven.nix      # m2-render: ~/.m2/settings.xml from a client-vault note; login + daily agent
 │       └── claude.nix     # cc-work/cc-work-desktop, gateway check, overlay, model aliases, codemem lane, cc-tooling
 ├── hosts/
-│   ├── m5/                # default.nix (profiles dev + personal + sytac) + dock.nix + colima.nix (12 GB VM)
+│   ├── m5/                # default.nix (profiles dev + personal + sytac) + dock.nix
 │   ├── work/              # default.nix (profiles dev + work; DOTFILES_HOST=work) + dock.nix
 │   ├── ci/                # GitHub Actions runner; m5's profiles and dock; runner.nix = CI overrides
 │   ├── ci-work/           # GitHub Actions runner; the work Mac's profiles and dock; ../ci/runner.nix

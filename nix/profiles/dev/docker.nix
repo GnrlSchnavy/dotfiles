@@ -6,7 +6,7 @@
 # to ~/.docker/config.json — an app-owned file, never symlinked) and the shell
 # gets DOCKER_HOST. colima.yaml is a store symlink, which is fine: the agent
 # starts with --save-config=false, so Colima never rewrites it.
-{ config, lib, ... }:
+{ config, ... }:
 
 let
   home = config.home.homeDirectory;
@@ -47,9 +47,11 @@ in
       settings = {
         cpu = 4;
         # The Linux page cache makes the VM look full; 6 GB gives headroom for
-        # concurrent Docker-heavy test jobs. A default: a host with RAM to
-        # spare sizes it up in its own module (m5: nix/hosts/m5/colima.nix).
-        memory = lib.mkDefault 6;
+        # concurrent Docker-heavy test jobs. The VM keeps whatever host memory
+        # it has touched until it stops (vz returns none), so this stays small:
+        # amd64 images that compile a lot under qemu, like the T3 hub's, need
+        # more (12 GB worked) and build in their own CI instead.
+        memory = 6;
         disk = 60;
         rootDisk = 20;
         arch = "host";

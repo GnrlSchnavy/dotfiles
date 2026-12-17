@@ -12,7 +12,7 @@ descriptor lists (see [nix/profiles/README.md](../nix/profiles/README.md)):
 
 | Host | Machine | User | Profiles | Notes |
 |---|---|---|---|---|
-| `m5` | Apple Silicon Mac, personal | `yvan` | `dev`, `personal`, `sytac` | Personal and Sytac's own internal projects; no client work. Claude Code on Claude Max. Its host module keeps automatic security updates on and Remote Login off, and sets the lock-screen contact text; `colima.nix` gives the Docker VM 12 GB (the `dev` default is 6) |
+| `m5` | Apple Silicon Mac, personal | `yvan` | `dev`, `personal`, `sytac` | Personal and Sytac's own internal projects; no client work. Claude Code on Claude Max. Its host module keeps automatic security updates on and Remote Login off, and sets the lock-screen contact text |
 | `work` | Client-issued Mac (Ahold), managed by the client's device management | `pnl1ln25` | `dev`, `work` | Its LocalHostName is a client asset tag, so it's selected with `DOTFILES_HOST=work` (see below). Claude Code only through DevAI/TechNL |
 | `ci` | GitHub Actions `xcode-27` (macOS 27) runner | `runner` | `dev`, `personal`, `sytac` | Fresh-install test target only. Mirrors m5 (its profiles and `../m5/dock.nix`) with the CI overrides in `runner.nix` (casks forced to `[]`, no upgrade; Homebrew is nix-homebrew's, zap included). Never use on a real machine |
 | `ci-work` | GitHub Actions `xcode-27` (macOS 27) runner | `runner` | `dev`, `work` | Same, for the work Mac: its profiles and `../work/dock.nix`, with `../ci/runner.nix`. Never use on a real machine |
