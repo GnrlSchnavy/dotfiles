@@ -157,7 +157,8 @@ nix/
 │   ├── sytac/             # m5, next to personal: Sytac's internal projects
 │   │   ├── default.nix
 │   │   ├── ssh.nix        # ssh.dev.azure.com, RSA key in SSH-git (ssh/azure-devops.pub)
-│   │   └── git.nix        # Sytac identity + signing key in repos with an Azure DevOps remote
+│   │   ├── git.nix        # Sytac identity + signing key in repos with an Azure DevOps remote
+│   │   └── identity.nix   # Sytac name + email (also imported by hub/default.nix)
 │   └── work/              # the client-issued Mac
 │       ├── default.nix
 │       ├── homebrew.nix   # Slack, GitHub Copilot, Signal, WhatsApp, Tailscale (Microsoft apps come preinstalled)
@@ -173,7 +174,7 @@ nix/
 │   ├── ci-work/           # GitHub Actions runner; the work Mac's profiles and dock; ../ci/runner.nix
 │   └── template/          # copy to onboard a new Mac
 ├── hub/                   # standalone Linux home-manager config for the T3 hub pod (not a darwin host)
-│   └── default.nix        # user agent, sandbox off, personal git + env-token credential helper, orchestrate skill
+│   └── default.nix        # user agent, sandbox off, personal + Sytac git over env-token HTTPS, no SSH, orchestrate skill
 ├── modules/               # shared nix-darwin modules (every host)
 │   ├── README.md
 │   ├── nix.nix            # nix daemon, gc (weekly, >30d), store optimise, allowUnfree
@@ -206,7 +207,7 @@ Repo root also holds the symlink *sources*: `editors/.ideavimrc`,
 `system/.claude/` (settings snapshot, global `CLAUDE.md`, agents,
 commands, skills), `system/claude-work/` (work hooks + Ahold overlay),
 `system/claude-personal/` (personal-only skills: `orchestrate`),
-`system/claude-hub/` (the hub's `CLAUDE.md` overlay), and `system/bin/` (settings merge, `claude-git-ssh`, `cc-tooling`, the hub's `claude-deepinfra`).
+`system/claude-hub/` (the hub's `CLAUDE.md` overlay), and `system/bin/` (settings merge, `claude-git-ssh`, `cc-tooling`, the hub's `claude-deepinfra`, `git-credential-env` and `git-ssh-unavailable`).
 
 ## Shared vs profile vs host: the decision rule
 

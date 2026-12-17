@@ -325,7 +325,9 @@ agents would be root on its node). Its `CLAUDE.md` overlay,
 the agents' Docker instead: they run unit tests in the pod, push a work
 branch for Testcontainers and other Docker-backed tests, wait for that
 commit's pipeline with `glab`/`gh`, and fix until it is green, without
-handing test runs to you.
+handing test runs to you. For Sytac's Azure DevOps repos it says what
+the hub can't do: no SSH (clone with the HTTPS URL) and no Azure
+Pipelines, so the agent reports a pushed branch instead of waiting on CI.
 
 `claude-deepinfra`
 ([`system/bin/claude-deepinfra.sh`](../system/bin/claude-deepinfra.sh))

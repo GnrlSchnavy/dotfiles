@@ -99,6 +99,35 @@ jobs:
               || fail "hub git config must rewrite git@$host: to HTTPS"
           done
 
+          # The credential helper and SSH command as registered in the built
+          # git config, not just the scripts tests/run.sh already covers.
+          helper="$(git config --file "$gitconfig" --get credential.https://dev.azure.com.helper)" \
+            || fail "hub git config has no credential helper for dev.azure.com"
+          GIT_CREDENTIAL_ENV="$helper" bash tests/git-credential-env.sh \
+            || fail "the built git-credential-env failed tests/git-credential-env.sh"
+          ssh_cmd="$(git config --file "$gitconfig" --get core.sshCommand)" \
+            || fail "hub git config has no core.sshCommand"
+          GIT_SSH_UNAVAILABLE="$ssh_cmd" bash tests/git-ssh-unavailable.sh \
+            || fail "the built git-ssh-unavailable failed tests/git-ssh-unavailable.sh"
+
+          # Sytac's identity in repos with an Azure DevOps HTTPS remote, the
+          # personal one elsewhere, with the built config as the global one.
+          email_for() {
+            local repo
+            repo="$(mktemp -d "${TMPDIR:-/tmp}/hub-git.XXXXXX")"
+            git init -q "$repo"
+            [ -z "$1" ] || git -C "$repo" remote add origin "$1"
+            GIT_CONFIG_GLOBAL="$PWD/$gitconfig" GIT_CONFIG_NOSYSTEM=1 git -C "$repo" config user.email
+          }
+          for url in https://dev.azure.com/o/p/_git/r https://o@dev.azure.com/o/p/_git/r; do
+            [ "$(email_for "$url")" = yvan.stemmerik@sytac.io ] \
+              || fail "a repo with remote $url must commit as Sytac on the hub"
+          done
+          for url in https://github.com/GnrlSchnavy/dotfiles ""; do
+            [ "$(email_for "$url")" = yvanstemmerik@gmail.com ] \
+              || fail "a repo with remote '${url:-none}' must keep the personal identity on the hub"
+          done
+
   # One fresh install per role: `ci` mirrors m5 (dev + personal), `ci-work`
   # the work Mac (dev + work). They run in parallel.
   fresh-install:

@@ -45,9 +45,12 @@ not a nix-darwin host, so it lives outside `nix/hosts/`. It configures
 the always-on T3 Code server pod on the homelab k3s cluster (user
 `agent`, `/home/agent`) with the shared Claude Code plumbing, the agent
 workflow, the `orchestrate` skill, and a personal HTTPS git setup backed
-by scoped environment tokens (`GITHUB_TOKEN`, `GITLAB_TOKEN`); SSH-style
-GitHub and GitLab remotes are rewritten to HTTPS, since the hub has no
-SSH keys. It also carries offline Kubernetes tools (`kubectl`,
+by scoped environment tokens (`GITHUB_TOKEN`, `GITLAB_TOKEN`, and
+`AZURE_DEVOPS_TOKEN` for Sytac's Azure DevOps); SSH-style GitHub and
+GitLab remotes are rewritten to HTTPS, since the hub has no SSH keys, and
+any other SSH remote fails at once with the HTTPS form to use
+(`system/bin/git-ssh-unavailable.sh`). Repos with an Azure DevOps remote
+commit as Sytac (`nix/profiles/sytac/identity.nix`), unsigned. It also carries offline Kubernetes tools (`kubectl`,
 `kustomize`, `kubeseal`, `kubeconform`, `yamllint`, `gitleaks`) for
 GitOps repos; it has no cluster access. `claude-deepinfra` runs Claude
 Code on DeepSeek through DeepInfra for the hub's second Claude provider
