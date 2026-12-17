@@ -19,3 +19,20 @@ For those tests, CI is your test runner:
 
 When a repo's CI doesn't run the tests you need on a branch push, say so
 and propose the CI change.
+
+## Sytac repos (Azure DevOps)
+
+Sytac's own internal projects live in its Azure DevOps organization.
+
+- Clone them with the HTTPS URL,
+  `https://dev.azure.com/<org>/<project>/_git/<repo>`: git authenticates
+  with the pod's Azure DevOps token. The SSH form
+  (`git@ssh.dev.azure.com:v3/…`) fails at once, since the hub has no SSH.
+- Commits there go out as Sytac (`yvan.stemmerik@sytac.io`), unsigned;
+  everywhere else as personal.
+- Push work branches as in any repo, but you can't read Azure Pipelines
+  from the hub (the token covers code only, and there's no `az`): after
+  pushing, say the pipeline needs checking in Azure DevOps instead of
+  waiting for it.
+- Every hub provider may work on Sytac code: a DeepSeek thread, or a
+  delegation to Neon or Vibe, sends it to DeepInfra, Google or Mistral.

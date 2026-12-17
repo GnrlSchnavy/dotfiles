@@ -3,38 +3,27 @@
 # Lives outside nix/hosts/ because flake.nix turns every folder there into a
 # nix-darwin configuration. Combined with nix/home/claude-code.nix and
 # nix/home/agent-workflow.nix in flake.nix's homeConfigurations.hub output.
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 let
-  # Implements the git-credential protocol on `get` using scoped tokens from
-  # the pod's environment (never written to disk, no SSH keys). Prints nothing
-  # when the operation isn't `get`, the protocol isn't HTTPS, the host isn't
-  # recognized, or the token env var is unset/empty, so git falls through.
-  gitCredentialHelper = pkgs.writeShellScript "git-credential-env" ''
-    [ "''${1:-}" = get ] || exit 0
-    protocol=""
-    host=""
-    while IFS='=' read -r key value || [ -n "$key" ]; do
-      [ -z "$key" ] && break
-      case "$key" in
-        protocol) protocol="$value" ;;
-        host) host="$value" ;;
-      esac
-    done
-    if [ -n "$protocol" ] && [ "$protocol" != https ]; then
-      exit 0
-    fi
-    case "$host" in
-      github.com)
-        [ -n "''${GITHUB_TOKEN:-}" ] || exit 0
-        printf 'username=x-access-token\npassword=%s\n' "$GITHUB_TOKEN"
-        ;;
-      gitlab.com)
-        [ -n "''${GITLAB_TOKEN:-}" ] || exit 0
-        printf 'username=oauth2\npassword=%s\n' "$GITLAB_TOKEN"
-        ;;
-    esac
-  '';
+  # Answers git's credential `get` for GitHub, GitLab and Sytac's Azure DevOps
+  # from scoped tokens in the pod's environment (never written to disk, no SSH
+  # keys); silent otherwise, so git falls through (tests/git-credential-env.sh).
+  gitCredentialHelper = pkgs.writeShellApplication {
+    name = "git-credential-env";
+    text = builtins.readFile ../../system/bin/git-credential-env.sh;
+  };
+
+  # core.sshCommand: the hub has no SSH, so an SSH remote fails at once with
+  # the HTTPS form to use instead of hanging on the blocked port 22
+  # (tests/git-ssh-unavailable.sh).
+  gitSshUnavailable = pkgs.writeShellApplication {
+    name = "git-ssh-unavailable";
+    text = builtins.readFile ../../system/bin/git-ssh-unavailable.sh;
+  };
+
+  # Sytac's identity, shared with the laptop's sytac profile.
+  sytac = import ../profiles/sytac/identity.nix;
 
   # Claude Code on DeepSeek through DeepInfra: the Binary path of the hub's
   # "DeepSeek (DeepInfra)" T3 provider instance. Takes the key from the
@@ -84,15 +73,32 @@ in
 
   # Personal git identity (same as nix/home/git.nix) without macOS/Proton Pass
   # SSH pieces. Remotes use HTTPS authenticated through scoped env tokens.
+  # Repos with a remote on Sytac's Azure DevOps commit as Sytac (unsigned:
+  # the hub holds no keys); clone them with their HTTPS URL, since the SSH
+  # form can't be rewritten (it lacks the `_git` segment).
   programs.git = {
     enable = true;
+    includes =
+      map
+        (url: {
+          condition = "hasconfig:remote.*.url:${url}";
+          contents.user = sytac;
+        })
+        [
+          "https://dev.azure.com/**"
+          "https://*@dev.azure.com/**"
+        ];
     settings = {
       user = {
         name = "yvan";
         email = "yvanstemmerik@gmail.com";
       };
-      credential."https://github.com".helper = "${gitCredentialHelper}";
-      credential."https://gitlab.com".helper = "${gitCredentialHelper}";
+      credential."https://github.com".helper = lib.getExe gitCredentialHelper;
+      credential."https://gitlab.com".helper = lib.getExe gitCredentialHelper;
+      # Sytac's Azure DevOps (AZURE_DEVOPS_TOKEN); also matches
+      # https://<org>@dev.azure.com/… remotes.
+      credential."https://dev.azure.com".helper = lib.getExe gitCredentialHelper;
+      core.sshCommand = lib.getExe gitSshUnavailable;
       # The hub has no SSH keys: rewrite SSH-style remotes (as cloned on the
       # Macs) to HTTPS so they reach the token credential helper unchanged.
       url."https://github.com/".insteadOf = [

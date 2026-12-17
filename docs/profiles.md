@@ -274,6 +274,10 @@ next to `personal`; never on a client Mac.
   sandbox's agent holds the key, so commits Claude makes are signed too,
   but it can't reach `ssh.dev.azure.com`: you pull and push from your own
   terminal.
+- **The hub** works on Sytac repos too, over HTTPS with an Azure DevOps
+  token instead of the key, as Sytac but unsigned
+  ([hosts.md](hosts.md#the-hub-not-a-darwin-host)). The name and email
+  live in `identity.nix`, shared by both.
 
 ### After a fresh install
 
