@@ -14,8 +14,10 @@ into the Nix store, recreated on every rebuild. No Stow.
 
 Each Mac plays one role, picked by the **profiles** its host descriptor
 lists ([`nix/profiles/`](nix/profiles/README.md)): `dev` on every
-machine plus exactly one of `personal` / `work`. Hosts: `m5` (user
-`yvan`) is the personal Mac and does no client work; `work` is the
+machine plus exactly one of `personal` / `work`, and `sytac` (Sytac's
+own internal projects, the bench between clients) only next to
+`personal`. Hosts: `m5` (user `yvan`) is the personal Mac — personal
+plus Sytac, no client work; `work` is the
 client-issued Mac (user `pnl1ln25`, selected with `DOTFILES_HOST=work`); `ci` mirrors
 m5 for the fresh-install CI test. See [docs/hosts.md](docs/hosts.md).
 
@@ -57,7 +59,8 @@ post-install step.
    everything shared → `nix/modules/` (system) or `nix/home/` (user).
    Don't put role- or host-specific config in shared modules, and never
    give one host both `personal` and `work` — client content must never
-   reach the personal Max login.
+   reach the personal Max login. `sytac` is Sytac's internal work, not
+   a client's: it goes with `personal`, never on a client Mac.
 6. **Python is not centrally managed.** pyenv was deliberately removed
    (June 2026) — don't reintroduce pyenv into brews, zsh.nix, scripts,
    or docs.
@@ -80,6 +83,7 @@ post-install step.
 | Secrets (Proton Pass refs, `pass-get`/`pass-render`) | `nix/home/secrets.nix` ([docs/secrets.md](docs/secrets.md)) |
 | Claude Code plumbing: settings merge (`dotfiles.claude.settings`), `CLAUDE.md` overlays, agents/commands links | `nix/home/claude-code.nix` ([docs/claude-code.md](docs/claude-code.md#shared-plumbing)) |
 | SSH keys (Proton Pass agent, `~/.ssh/config`; vault + hosts + public keys per profile) | `nix/home/ssh.nix`, `nix/profiles/*/ssh.nix` + `ssh/*.pub` ([docs/ssh.md](docs/ssh.md)) |
+| Sytac (Azure DevOps SSH key, Sytac git identity in Sytac repos) | `nix/profiles/sytac/` ([docs/profiles.md](docs/profiles.md#sytac--sytacs-own-projects-on-m5)) |
 | Claude Code, personal: Max, Bash sandbox, plugins; vault skills; the `orchestrate` skill | `nix/profiles/personal/{claude,vault}.nix`, `system/claude-personal/skills/` ([docs/claude-code.md](docs/claude-code.md#personal-profile)) |
 | Git push/pull from Claude's Bash sandbox (every host) | `nix/home/sandbox-git.nix` ([docs/claude-code.md](docs/claude-code.md#git-pushpull-from-the-sandbox)) |
 | Claude Code, work: `cc-work`/`cc-work-desktop` (DevAI), gateway check, model aliases, `cc-tooling` | `nix/profiles/work/claude.nix` ([docs/claude-code.md](docs/claude-code.md#work-profile)) |

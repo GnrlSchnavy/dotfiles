@@ -16,7 +16,8 @@
   # Must match the macOS account name (whoami).
   username = "REPLACE_ME_USERNAME";
 
-  # "dev" plus exactly one of "personal" / "work".
+  # "dev" plus exactly one of "personal" / "work"; "sytac" only next to
+  # "personal".
   profiles = [
     "dev"
     "personal"

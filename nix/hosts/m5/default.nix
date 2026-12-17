@@ -7,9 +7,12 @@
   hostname = "m5";
   username = "yvan";
 
+  # personal plus Sytac's own internal projects (the bench between
+  # clients); never client work.
   profiles = [
     "dev"
     "personal"
+    "sytac"
   ];
 
   # nix-darwin modules unique to this host (live in this directory).
