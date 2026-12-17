@@ -17,6 +17,7 @@
   profiles = [
     "dev"
     "personal"
+    "sytac"
   ];
   systemModules = [ ../m5/dock.nix ];
 

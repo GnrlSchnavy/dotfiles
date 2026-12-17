@@ -5,15 +5,16 @@ descriptor (`default.nix`) and what only that machine has: `dock.nix`.
 Everything a machine shares with others of its **role** — apps,
 packages, git identity, Claude Code — comes from the profiles the
 descriptor lists (see [nix/profiles/README.md](../nix/profiles/README.md)):
-`dev` plus exactly one of `personal` / `work`.
+`dev` plus exactly one of `personal` / `work`, and `sytac` only next to
+`personal`.
 
 ## Inventory
 
 | Host | Machine | User | Profiles | Notes |
 |---|---|---|---|---|
-| `m5` | Apple Silicon Mac, personal | `yvan` | `dev`, `personal` | No client work. Claude Code on Claude Max. Its host module keeps automatic security updates on and Remote Login off, and sets the lock-screen contact text |
+| `m5` | Apple Silicon Mac, personal | `yvan` | `dev`, `personal`, `sytac` | Personal and Sytac's own internal projects; no client work. Claude Code on Claude Max. Its host module keeps automatic security updates on and Remote Login off, and sets the lock-screen contact text |
 | `work` | Client-issued Mac (Ahold), managed by the client's device management | `pnl1ln25` | `dev`, `work` | Its LocalHostName is a client asset tag, so it's selected with `DOTFILES_HOST=work` (see below). Claude Code only through DevAI/TechNL |
-| `ci` | GitHub Actions `xcode-27` (macOS 27) runner | `runner` | `dev`, `personal` | Fresh-install test target only. Mirrors m5 (its profiles and `../m5/dock.nix`) with the CI overrides in `runner.nix` (casks forced to `[]`, no upgrade; Homebrew is nix-homebrew's, zap included). Never use on a real machine |
+| `ci` | GitHub Actions `xcode-27` (macOS 27) runner | `runner` | `dev`, `personal`, `sytac` | Fresh-install test target only. Mirrors m5 (its profiles and `../m5/dock.nix`) with the CI overrides in `runner.nix` (casks forced to `[]`, no upgrade; Homebrew is nix-homebrew's, zap included). Never use on a real machine |
 | `ci-work` | GitHub Actions `xcode-27` (macOS 27) runner | `runner` | `dev`, `work` | Same, for the work Mac: its profiles and `../work/dock.nix`, with `../ci/runner.nix`. Never use on a real machine |
 | `template` | — | — | `dev`, `personal` | Copy source for onboarding; placeholders `REPLACE_ME_*`. Not a host, but `nix flake check` evaluates it (with m5's dock), so a change that breaks onboarding fails CI |
 

@@ -13,6 +13,7 @@ only GitHub keys, so its sandbox uses that agent.
 |---|---|---|---|
 | `SSH-git` | `personal` (m5) | `GitHub personal` | GitHub `GnrlSchnavy`; signs commits |
 | | | `GitLab personal` | GitLab `yvanpersonal` |
+| | `sytac` (m5) | `Azure DevOps Sytac` | Sytac's Azure DevOps (`ssh.dev.azure.com`); **RSA**; signs Sytac commits |
 | `SSH-personal` | `personal` (m5) | `Homelab` | `nas-1`, `node-1` … `node-5`, `ha` (Home Assistant) |
 | `SSH-work` | `work` (the client Mac) | `GitHub work` | GitHub `yvanstemmerik-ah` (`github.com`) |
 | | | `GitHub personal (work Mac)` | GitHub `GnrlSchnavy` (`github-personal`) |
@@ -38,7 +39,7 @@ Why it's split like this:
 | Piece | Where |
 |---|---|
 | The agent (launchd, at login) and `~/.ssh/config` | [`nix/home/ssh.nix`](../nix/home/ssh.nix) — shared plumbing, no keys |
-| Vault, hosts and public keys, per profile | `nix/profiles/{personal,work}/ssh.nix` and `…/ssh/*.pub` |
+| Vault, hosts and public keys, per profile | `nix/profiles/{personal,sytac,work}/ssh.nix` and `…/ssh/*.pub` |
 | Claude Code's sandbox pushing through the git keys' agent (m5: `SSH-git`; work: `SSH-work`) | [`nix/home/sandbox-git.nix`](../nix/home/sandbox-git.nix) |
 | Work Mac: every `GnrlSchnavy` repo (these dotfiles too) goes via `github-personal` | [`nix/profiles/work/ssh.nix`](../nix/profiles/work/ssh.nix) |
 | Commit signing with the same keys | [`nix/home/git.nix`](../nix/home/git.nix) ([below](#commit-signing)) |
@@ -82,6 +83,9 @@ pass-cli item create ssh-key generate --vault-name SSH-git \
   --title "GitHub personal"
 pass-cli item create ssh-key generate --vault-name SSH-git \
   --title "GitLab personal"
+# Azure DevOps accepts only RSA keys (it negotiates rsa-sha2-256/512).
+pass-cli item create ssh-key generate --vault-name SSH-git \
+  --title "Azure DevOps Sytac" --key-type rsa4096
 pass-cli item create ssh-key generate --vault-name SSH-personal \
   --title "Homelab"
 pass-cli item create ssh-key generate --vault-name SSH-work \
@@ -116,6 +120,7 @@ title as the comment). Save each to its file and commit:
 |---|---|
 | `GitHub personal` | `nix/profiles/personal/ssh/github.pub` |
 | `GitLab personal` | `nix/profiles/personal/ssh/gitlab.pub` |
+| `Azure DevOps Sytac` | `nix/profiles/sytac/ssh/azure-devops.pub` |
 | `Homelab` | `nix/profiles/personal/ssh/homelab.pub` |
 | `GitHub work` | `nix/profiles/work/ssh/github-work.pub` |
 | `GitHub personal (work Mac)` | `nix/profiles/work/ssh/github-personal.pub` |
@@ -130,6 +135,11 @@ title as the comment). Save each to its file and commit:
   organization.
 - **GitLab `yvanpersonal`** → Preferences → SSH Keys → Add new key:
   `personal/ssh/gitlab.pub`.
+- **Sytac's Azure DevOps** → User settings (the icon next to your
+  avatar) → SSH public keys → **+ New Key**: name `m5`, the contents of
+  `sytac/ssh/azure-devops.pub`. Its server fingerprint should read
+  `SHA256:ohD8VZEXGWo6Ez8GSEJQ9WpafgLFsOfLOtGGQCQo6Og` (RSA). There's no
+  signing-key type: Azure DevOps doesn't show commit signatures.
 - **Homelab boxes** (NAS, nodes): while your old access still works
   (password or old key), copy the key onto each box:
   `ssh-copy-id -f -i ~/.dotfiles/nix/profiles/personal/ssh/homelab.pub <user>@<host>`.
@@ -157,6 +167,7 @@ ssh -T git@github.com              # m5: "Hi GnrlSchnavy!"   work Mac: "Hi yvans
 ssh -T git@github-personal         # work Mac only: "Hi GnrlSchnavy!"
 ssh nas-1 true                     # m5 only; likewise node-1 … node-5 and ha
 ssh -T git@gitlab.com              # m5: "Welcome to GitLab, @yvanpersonal!"
+ssh -T git@ssh.dev.azure.com       # m5: "remote: Shell access is not supported." (the key worked)
 ```
 
 The first rebuild replaces a hand-written `~/.ssh/config` with the
@@ -208,11 +219,12 @@ already right.
 
 Git signs every commit and annotated tag with an SSH key from the same
 agent. There's no extra key to create: each identity signs with its own
-GitHub key on that Mac.
+git-hosting key on that Mac (GitHub's; for Sytac, Azure DevOps').
 
 | Mac | Identity | Signs with | Registered as a signing key on |
 |---|---|---|---|
-| m5 | personal (everything) | `personal/ssh/github.pub` | GitHub `GnrlSchnavy`, GitLab |
+| m5 | personal (everything else) | `personal/ssh/github.pub` | GitHub `GnrlSchnavy`, GitLab |
+| m5 | Sytac (repos with an Azure DevOps remote) | `sytac/ssh/azure-devops.pub` | nowhere: Azure DevOps doesn't verify signatures; `git log --show-signature` does |
 | work Mac | work (the default) | `work/ssh/github-work.pub` | GitHub `yvanstemmerik-ah` |
 | work Mac | personal (the dotfiles clones) | `work/ssh/github-personal.pub` | GitHub `GnrlSchnavy` |
 
@@ -259,4 +271,6 @@ delete the branch.
 | The agent lists no keys | Wrong vault name, or a key Proton can't use: `pass-cli ssh-agent debug --vault-name SSH-personal` |
 | GitHub greets the wrong account | The host's public key file doesn't match the key in the vault |
 | `git commit` fails: `Couldn't sign` / `agent refused operation` | The agent is down or doesn't hold the signing key: check it as above. To commit anyway, once: `git -c commit.gpgsign=false commit …` |
+| Azure DevOps: `Public key authentication failed` | Sign in to Azure DevOps on the web (it wants that about every 30 days), then check the key hasn't expired (User settings → SSH public keys); expired: rotate it ([above](#adding-or-rotating-a-key)) |
+| Azure DevOps: `You're using ssh-rsa that is unsupported` | The agent signed with SHA-1. `ssh -v -T git@ssh.dev.azure.com` shows the algorithm: it must be `rsa-sha2-256` or `-512` |
 | GitHub shows **Unverified** | The key isn't added as a *Signing Key*, or the commit email isn't verified on that account |

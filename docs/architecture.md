@@ -114,11 +114,13 @@ descriptor; the flake adds them ahead of the host's own.
 |---|---|---|
 | `dev` | every host | dev casks/brews (chat apps and Tailscale included), nixpkgs CLI basics, the Colima Docker engine |
 | `personal` | `m5`, `ci` | personal apps; the application firewall; SSH keys from Proton Pass (`SSH-git`, `SSH-personal`); Claude Code on Max, sandboxed, pushing through the git-only agent; vault skills; codemem lane `personal` |
+| `sytac` | `m5`, `ci` | Sytac's internal projects: the Azure DevOps SSH key (in `SSH-git`), the Sytac git identity in repos with an Azure DevOps remote |
 | `work` | `work`, `ci-work` | work apps; work git identity; Claude Code via DevAI only (`cc-work`), gateway check, Ahold overlay; codemem lane `work`; `cc-tooling` |
 
 A host takes `dev` plus **exactly one** of `personal` / `work`: they set
 the same options (codemem's lane, git identity), and client content must
-never reach the personal Max login. Shared modules declare the options
+never reach the personal Max login. `sytac` is an add-on to `personal`
+(Sytac's own work, not a client's); its key needs personal's `SSH-git`. Shared modules declare the options
 (`dotfiles.claude.*` in `nix/home/claude-code.nix`,
 `dotfiles.codemem.*` in `nix/home/codemem.nix`); profiles only set them.
 
@@ -152,6 +154,10 @@ nix/
 │   │   ├── ansible.nix    # Ansible vault password from Proton Pass (ANSIBLE_VAULT_PASSWORD_FILE)
 │   │   ├── hass.nix       # `hass`: hass-cli with the Home Assistant url/token from Proton Pass
 │   │   └── vault.nix      # Obsidian vault skills, OBSIDIAN_VAULT
+│   ├── sytac/             # m5, next to personal: Sytac's internal projects
+│   │   ├── default.nix
+│   │   ├── ssh.nix        # ssh.dev.azure.com, RSA key in SSH-git (ssh/azure-devops.pub)
+│   │   └── git.nix        # Sytac identity + signing key in repos with an Azure DevOps remote
 │   └── work/              # the client-issued Mac
 │       ├── default.nix
 │       ├── homebrew.nix   # Slack, GitHub Copilot, Signal, WhatsApp, Tailscale (Microsoft apps come preinstalled)
@@ -161,7 +167,7 @@ nix/
 │       ├── maven.nix      # m2-render: ~/.m2/settings.xml from a client-vault note; login + daily agent
 │       └── claude.nix     # cc-work/cc-work-desktop, gateway check, overlay, model aliases, codemem lane, cc-tooling
 ├── hosts/
-│   ├── m5/                # default.nix (profiles dev + personal) + dock.nix
+│   ├── m5/                # default.nix (profiles dev + personal + sytac) + dock.nix
 │   ├── work/              # default.nix (profiles dev + work; DOTFILES_HOST=work) + dock.nix
 │   ├── ci/                # GitHub Actions runner; m5's profiles and dock; runner.nix = CI overrides
 │   ├── ci-work/           # GitHub Actions runner; the work Mac's profiles and dock; ../ci/runner.nix

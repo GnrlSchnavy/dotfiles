@@ -1,13 +1,13 @@
 # Profiles — what each machine gets
 
 Every Mac gets the shared base plus the `dev` profile, and exactly one of
-`personal` or `work`:
+`personal` or `work`; `sytac` is an add-on next to `personal`:
 
 | Host | Profiles | Role |
 |---|---|---|
-| `m5` | `dev` + `personal` | Personal Mac. No client work, ever. |
+| `m5` | `dev` + `personal` + `sytac` | Personal Mac, also for Sytac's own internal projects. No client work, ever. |
 | `work` | `dev` + `work` | Client-issued Mac (Ahold). Client work only. |
-| `ci` | `dev` + `personal` | GitHub Actions fresh-install test of m5's setup. |
+| `ci` | `dev` + `personal` + `sytac` | GitHub Actions fresh-install test of m5's setup. |
 
 This doc describes what you end up with on each. How profiles are wired
 and where a change belongs: [`nix/profiles/README.md`](../nix/profiles/README.md)
@@ -19,7 +19,7 @@ an app or brew in a profile's `homebrew.nix` isn't named here.
 | | m5 (`personal`) | work (`work`) |
 |---|---|---|
 | Extra apps | Proton suite, Signal, WhatsApp, Discord, Slack, Steam, … | Slack, GitHub Copilot, Signal, WhatsApp, Tailscale (Outlook, Teams etc. preinstalled by the client) |
-| Git identity | personal (`yvan`, gmail) | work (`yvanstemmerik-ah`, ah.nl); the dotfiles repo still commits as personal |
+| Git identity | personal (`yvan`, gmail); Sytac in repos with an Azure DevOps remote (`sytac`) | work (`yvanstemmerik-ah`, ah.nl); the dotfiles repo still commits as personal |
 | Claude Code backend | Claude Max login | TechNL GenAI gateway via DevAI CLI only |
 | Start Claude with | `claude` or the desktop app | `cc-work` or `cc-work-desktop` |
 | Bash sandbox | always on | always on |
@@ -253,6 +253,34 @@ so `notes`/`note` open the vault.
 `pass-cli login` and the Keychain fix for `pass-cli`
 ([docs/ssh.md](ssh.md#prerequisites-once-per-mac)); SSH keys then come
 from Proton Pass.
+
+## `sytac` — Sytac's own projects, on m5
+
+[`nix/profiles/sytac/`](../nix/profiles/sytac/)
+
+For the bench between clients: Sytac's internal projects in its Azure
+DevOps organization. Not client work, so it lives on the personal Mac,
+next to `personal`; never on a client Mac.
+
+- **SSH** (`ssh.nix`): `ssh.dev.azure.com` with an RSA key (Azure DevOps
+  takes no other type) from the Proton Pass vault `SSH-git`
+  ([docs/ssh.md](ssh.md)). Clone with the SSH URL from the repo's
+  **Clone** button: `git@ssh.dev.azure.com:v3/<org>/<project>/<repo>`.
+- **Git** (`git.nix`): any repo with a remote on
+  `git@ssh.dev.azure.com:v3/…` commits as you at Sytac and signs with
+  the Azure DevOps key, wherever it's cloned (`includeIf
+  hasconfig:remote.*.url`). Everything else stays personal.
+- **Claude Code**: the same Max login and sandbox as `personal`. The
+  sandbox's agent holds the key, so commits Claude makes are signed too,
+  but it can't reach `ssh.dev.azure.com`: you pull and push from your own
+  terminal.
+
+### After a fresh install
+
+Nothing beyond `personal`'s: the key comes from `SSH-git`. Azure DevOps
+wants a web sign-in now and then (about every 30 days) or the SSH key
+stops working, and the organization may expire keys: then rotate it
+([docs/ssh.md](ssh.md#adding-or-rotating-a-key)).
 
 ## `work` — the client Mac
 

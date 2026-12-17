@@ -17,7 +17,8 @@ Built on three layers:
 Each Mac plays one role. Its host descriptor lists **profiles**
 ([`nix/profiles/`](nix/profiles/README.md)): `dev` everywhere (dev
 apps, CLI tools, Colima as the Docker engine) plus `personal` (`m5`) or
-`work` (the client-issued Mac).
+`work` (the client-issued Mac); m5 also gets `sytac`, for Sytac's own
+internal projects.
 
 No Stow. No manual symlink dance. CI verifies a fresh-install scenario
 end-to-end on every push.
@@ -134,6 +135,7 @@ After any edit: `git add` the change (flakes need it staged) and rebuild.
 │   ├── profiles/              ← one per role; a host lists the ones it gets
 │   │   ├── dev/               ← every machine: dev apps/CLI, Colima Docker engine
 │   │   ├── personal/          ← m5: personal apps, Claude Max + sandbox, vault skills
+│   │   ├── sytac/             ← m5 too: Azure DevOps SSH key, Sytac git identity
 │   │   └── work/              ← work Mac: work apps + git identity, Claude via DevAI
 │   ├── hosts/
 │   │   ├── m5/                ← personal Mac: descriptor (profiles) + dock
