@@ -13,7 +13,7 @@ adds each profile's modules ahead of the host's own.
 |---|---|---|
 | [`dev`](dev/) | every machine | Dev apps and CLI tools (`homebrew.nix`, `packages.nix`), the Colima Docker engine (`docker.nix`) |
 | [`personal`](personal/) | `m5` | Personal apps; Claude Code on Claude Max, sandboxed (`claude.nix`), SSH keys from the Proton Pass vault `SSH-personal` (`ssh.nix`), the Obsidian vault skills (`vault.nix`); codemem via Max |
-| [`sytac`](sytac/) | `m5` | Sytac's own internal projects (the bench between clients): the Azure DevOps SSH key in `SSH-git` (`ssh.nix`), the Sytac git identity in repos with an Azure DevOps remote (`git.nix`) |
+| [`sytac`](sytac/) | `m5` | Sytac's own internal projects (the bench between clients): the Azure DevOps SSH key in `SSH-git` (`ssh.nix`), the Sytac git identity in repos with an Azure DevOps remote (`git.nix`), `az` with the azure-devops extension for pull requests (`packages.nix`) |
 | [`work`](work/) | `work` | Work apps; work git identity; SSH keys from the Proton Pass vault `SSH-work` (`ssh.nix`, plus the `github-personal` alias); Claude Code only through the DevAI/TechNL gateway (`cc-work`), the gateway-check hook, the Ahold `CLAUDE.md` overlay, codemem via the gateway, `cc-tooling` |
 
 A host takes `dev` plus **exactly one** of `personal` / `work`: they set the
