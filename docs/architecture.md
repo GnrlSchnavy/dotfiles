@@ -158,6 +158,7 @@ nix/
 │   │   ├── default.nix
 │   │   ├── ssh.nix        # ssh.dev.azure.com, RSA key in SSH-git (ssh/azure-devops.pub)
 │   │   ├── git.nix        # Sytac identity + signing key in repos with an Azure DevOps remote
+│   │   ├── packages.nix   # azure-cli with the azure-devops extension (pull requests from T3 Code)
 │   │   └── identity.nix   # Sytac name + email (also imported by hub/default.nix)
 │   └── work/              # the client-issued Mac
 │       ├── default.nix

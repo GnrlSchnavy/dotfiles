@@ -276,6 +276,9 @@ next to `personal`; never on a client Mac.
   sandbox's agent holds the key, so commits Claude makes are signed too,
   but it can't reach `ssh.dev.azure.com`: you pull and push from your own
   terminal.
+- **Azure CLI** (`packages.nix`): `az` with the `azure-devops` extension.
+  T3 Code's pull request tools need it for Azure DevOps: they push the
+  branch and open, read and follow the pull request outside the sandbox.
 - **The hub** works on Sytac repos too, over HTTPS with an Azure DevOps
   token instead of the key, as Sytac but unsigned
   ([hosts.md](hosts.md#the-hub-not-a-darwin-host)). The name and email
@@ -283,7 +286,9 @@ next to `personal`; never on a client Mac.
 
 ### After a fresh install
 
-Nothing beyond `personal`'s: the key comes from `SSH-git`. Azure DevOps
+Sign `az` in once: `az login --allow-no-subscriptions`, then
+`az devops configure --defaults organization=https://dev.azure.com/sytac`.
+The key comes from `SSH-git`. Azure DevOps
 wants a web sign-in now and then (about every 30 days) or the SSH key
 stops working, and the organization may expire keys: then rotate it
 ([docs/ssh.md](ssh.md#adding-or-rotating-a-key)).
