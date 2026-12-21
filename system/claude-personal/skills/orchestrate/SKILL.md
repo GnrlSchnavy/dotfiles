@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Orchestrate a task with other models from a T3 Code thread (needs T3's delegate_task tools) — you plan, dispatch and judge; an executor (Neon, falling back to Sonnet) does the work, Vibe (Mistral) reviews it. Use when, in a T3 Code thread, the user asks to orchestrate, or to have Neon or Vibe do or review work. Outside T3 Code, say it needs a T3 thread instead.
+description: Orchestrate a task with other models from a T3 Code thread (needs T3's delegate_task tools) — you plan, dispatch and judge; an executor (Neon, falling back to Opus) does the work, Vibe (Mistral) reviews it. Use when, in a T3 Code thread, the user asks to orchestrate, or to have Neon or Vibe do or review work. Outside T3 Code, say it needs a T3 thread instead.
 ---
 
 # Orchestrate (T3 Code)
@@ -12,15 +12,14 @@ judged by the model that wrote it.
 **Executor**: triage, edits, tests. Use the first available one below.
 When it is missing from `orchestrator_capabilities`, `delegate_task`
 fails, or the child stops on a usage limit, re-dispatch the same step to
-the next one and keep it for the rest of the task. If all three are out,
-say so and stop.
+the next one and keep it for the rest of the task. If both are out, say
+so and stop. Never Sonnet.
 
 1. **Neon** (Gemini 4 Neon via Antigravity) →
    `{ providerInstanceId: "antigravity", model: "gemini-4-neon", options: [{ id: "thought_level", value: "high" }] }`
-2. **Sonnet via Antigravity** (Claude Sonnet 5.5) →
-   `{ providerInstanceId: "antigravity", model: "claude-sonnet-5-5", options: [{ id: "thought_level", value: "high" }] }`
-3. **Sonnet via the Claude subscription** (Claude Sonnet 5.5) →
-   `{ providerInstanceId: "claudeAgent", model: "claude-sonnet-5-5", options: [{ id: "effort", value: "high" }] }`
+2. **Opus via the Claude subscription** (Claude Opus 5.5), when Antigravity
+   is out (for example its quota is used up) →
+   `{ providerInstanceId: "claudeAgent", model: "claude-opus-5-5", options: [{ id: "effort", value: "high" }] }`
 
 **Reviewer**: **Vibe** (Mistral Large 4). If Vibe is unavailable, say so
 and stop →
