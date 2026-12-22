@@ -158,7 +158,8 @@ nix/
 │   │   ├── default.nix
 │   │   ├── ssh.nix        # ssh.dev.azure.com, RSA key in SSH-git (ssh/azure-devops.pub)
 │   │   ├── git.nix        # Sytac identity + signing key in repos with an Azure DevOps remote
-│   │   ├── packages.nix   # azure-cli with the azure-devops extension (pull requests from T3 Code)
+│   │   ├── packages.nix   # `az` (az.nix) for pull requests from T3 Code
+│   │   ├── az.nix         # az launcher (system/bin/az.sh) + azure-devops; also imported by hub/default.nix
 │   │   └── identity.nix   # Sytac name + email (also imported by hub/default.nix)
 │   └── work/              # the client-issued Mac
 │       ├── default.nix
@@ -208,7 +209,7 @@ Repo root also holds the symlink *sources*: `editors/.ideavimrc`,
 `system/.claude/` (settings snapshot, global `CLAUDE.md`, agents,
 commands, skills), `system/claude-work/` (work hooks + Ahold overlay),
 `system/claude-personal/` (personal-only skills: `orchestrate`),
-`system/claude-hub/` (the hub's `CLAUDE.md` overlay), and `system/bin/` (settings merge, `claude-git-ssh`, `cc-tooling`, the hub's `claude-deepinfra`, `git-credential-env` and `git-ssh-unavailable`).
+`system/claude-hub/` (the hub's `CLAUDE.md` overlay), and `system/bin/` (settings merge, `claude-git-ssh`, `cc-tooling`, the hub's `claude-deepinfra`, `git-credential-env` and `git-ssh-unavailable`, and `az`, the sytac profile's and the hub's Azure CLI launcher).
 
 ## Shared vs profile vs host: the decision rule
 

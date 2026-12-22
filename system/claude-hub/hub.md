@@ -31,8 +31,14 @@ Sytac's own internal projects live in its Azure DevOps organization.
 - Commits there go out as Sytac (`yvan.stemmerik@sytac.io`), unsigned;
   everywhere else as personal.
 - Push work branches as in any repo, but you can't read Azure Pipelines
-  from the hub (the token covers code only, and there's no `az`): after
-  pushing, say the pipeline needs checking in Azure DevOps instead of
-  waiting for it.
+  from the hub (the token covers code only): after pushing, say the
+  pipeline needs checking in Azure DevOps instead of waiting for it.
+- Pull requests: `az repos pr create`, `show`, `list` and `update` from
+  inside the clone. `az` takes the organization and project from the
+  remote (outside a clone, pass `--org https://dev.azure.com/<org>` and
+  `--project`) and authenticates with the same token. There's no
+  `az login` on the hub, so T3's own pull request tools report `az` as
+  not signed in for these repos; use `az` from Bash instead. Complete or
+  abandon a pull request only when the owner asks.
 - Every hub provider may work on Sytac code: a DeepSeek thread, or a
   delegation to Neon or Vibe, sends it to DeepInfra, Google or Mistral.

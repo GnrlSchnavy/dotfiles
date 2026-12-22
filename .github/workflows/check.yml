@@ -82,7 +82,7 @@ jobs:
           [ ! -e result/home-files/.claude/skills/vault-today ] \
             || fail "vault-today must not be in the hub activation package"
 
-          for tool in gh glab kubectl kustomize kubeseal kubeconform yamllint gitleaks claude-deepinfra; do
+          for tool in az gh glab kubectl kustomize kubeseal kubeconform yamllint gitleaks claude-deepinfra; do
             [ -x "result/home-path/bin/$tool" ] \
               || fail "$tool missing from the hub's packages"
           done
@@ -91,6 +91,22 @@ jobs:
           # the script tests/run.sh already covers.
           CLAUDE_DEEPINFRA=result/home-path/bin/claude-deepinfra bash tests/claude-deepinfra.sh \
             || fail "the built claude-deepinfra failed tests/claude-deepinfra.sh"
+
+          # The az launcher as built, against the real CLI (tests/az.sh covers
+          # the token hand-over, which a stub can't check here): the
+          # azure-devops extension is there, and az leaves no telemetry or
+          # per-command log files behind.
+          azure_config="$(mktemp -d "${TMPDIR:-/tmp}/hub-az.XXXXXX")"
+          AZURE_CONFIG_DIR="$azure_config" result/home-path/bin/az version >/dev/null \
+            || fail "the hub's az version failed"
+          extensions="$(AZURE_CONFIG_DIR="$azure_config" result/home-path/bin/az extension list --query '[].name' -o tsv)" \
+            || fail "the hub's az extension list failed"
+          grep -qxF azure-devops <<<"$extensions" \
+            || fail "the hub's az has no azure-devops extension (got: $extensions)"
+          for entry in telemetry commands; do
+            [ ! -e "$azure_config/$entry" ] \
+              || fail "the hub's az wrote ~/.azure/$entry (telemetry or log files are on)"
+          done
 
           gitconfig=result/home-files/.config/git/config
           for host in github.com gitlab.com; do

@@ -328,6 +328,11 @@ commit's pipeline with `glab`/`gh`, and fix until it is green, without
 handing test runs to you. For Sytac's Azure DevOps repos it says what
 the hub can't do: no SSH (clone with the HTTPS URL) and no Azure
 Pipelines, so the agent reports a pushed branch instead of waiting on CI.
+Their pull requests go through `az repos pr` from Bash, on the pod's
+Azure DevOps token through the `az` launcher
+([`system/bin/az.sh`](../system/bin/az.sh)); with no `az login` on the
+hub, T3's own pull request tools don't work there. Agents complete or
+abandon one only when you ask.
 
 `claude-deepinfra`
 ([`system/bin/claude-deepinfra.sh`](../system/bin/claude-deepinfra.sh))

@@ -276,9 +276,15 @@ next to `personal`; never on a client Mac.
   sandbox's agent holds the key, so commits Claude makes are signed too,
   but it can't reach `ssh.dev.azure.com`: you pull and push from your own
   terminal.
-- **Azure CLI** (`packages.nix`): `az` with the `azure-devops` extension.
-  T3 Code's pull request tools need it for Azure DevOps: they push the
-  branch and open, read and follow the pull request outside the sandbox.
+- **Azure CLI** (`packages.nix`, `az.nix`): `az` with the `azure-devops`
+  extension. T3 Code's pull request tools need it for Azure DevOps: they
+  push the branch and open, read and follow the pull request outside the
+  sandbox. `az` is a launcher
+  ([`system/bin/az.sh`](../system/bin/az.sh)) that turns off its
+  telemetry to Microsoft and its per-command log files under `~/.azure`,
+  however it's started. Without those log files it also runs in Claude's
+  Bash sandbox, which can read `~/.azure` (`personal/claude.nix`) but not
+  write it. The hub uses the same launcher.
 - **The hub** works on Sytac repos too, over HTTPS with an Azure DevOps
   token instead of the key, as Sytac but unsigned
   ([hosts.md](hosts.md#the-hub-not-a-darwin-host)). The name and email
