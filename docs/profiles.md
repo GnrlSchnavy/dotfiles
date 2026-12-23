@@ -171,7 +171,7 @@ shell integration with SSH env forwarding, and Shift-Enter as its own key.
 | Communication | `discord` (Signal, Slack and WhatsApp are in `dev`) |
 | Media | `vlc`, `jellyfin-media-player`, Feishin (music; pinned dmg via Nix); Spotify is in `dev` |
 | Proton | `proton-drive`, `proton-mail`, `proton-mail-bridge`, `protonvpn` (Proton Pass is in `dev`) |
-| Development | `t3-code` (T3 Code, a front end for Claude Code) |
+| Development | `t3-code` (T3 Code, a front end for Claude Code), `android-studio` (for the Zegmaar Android app) |
 | Kubernetes | `lens` (homelab k3s; not on the work Mac) |
 | Browsers | `tor-browser` |
 | Dictation | `handy` (local; Wispr Flow is in `dev`) |
@@ -180,7 +180,8 @@ shell integration with SSH env forwarding, and Shift-Enter as its own key.
 
 ### CLI tools
 
-From nixpkgs: `ansible`, `nmap`, `stripe-cli`, `glab` (GitLab). From Homebrew: `clamav`
+From nixpkgs: `ansible`, `nmap`, `stripe-cli`, `ffmpeg-headless` (T3 Code's view
+of the Android emulator), `glab` (GitLab). From Homebrew: `clamav`
 (brew keeps freshclam's config and signature database writable; the Nix
 build doesn't).
 

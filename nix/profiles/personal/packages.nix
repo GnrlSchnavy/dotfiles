@@ -28,6 +28,9 @@ in
 
     pkgs.stripe-cli
 
+    # T3 Code shows the Android emulator with it (needs libx264)
+    pkgs.ffmpeg-headless
+
     # GitLab (yvanpersonal: template-flux and friends)
     pkgs.glab
 

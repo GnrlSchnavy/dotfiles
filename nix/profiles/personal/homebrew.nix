@@ -30,6 +30,7 @@
       "steam"
 
       # Development
+      "android-studio"
       "t3-code"
       "lens"
 
