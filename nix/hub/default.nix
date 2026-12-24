@@ -25,6 +25,12 @@ let
   # Sytac's identity, shared with the laptop's sytac profile.
   sytac = import ../profiles/sytac/identity.nix;
 
+  # `az` for Sytac's pull requests, shared with the laptop's sytac profile.
+  # The launcher hands the pod's AZURE_DEVOPS_TOKEN to the azure-devops
+  # extension as its PAT (no `az login` on the hub) and keeps az's telemetry
+  # and log files off (system/bin/az.sh; tests/az.sh).
+  az = import ../profiles/sytac/az.nix { inherit pkgs; };
+
   # Claude Code on DeepSeek through DeepInfra: the Binary path of the hub's
   # "DeepSeek (DeepInfra)" T3 provider instance. Takes the key from the
   # pod's DEEPINFRA_API_KEY, maps every model slot to DeepSeek and drops the
@@ -47,6 +53,7 @@ in
     # secrets. The hub has no cluster credentials and its network policy
     # blocks the API, so kubectl here never reaches the cluster.
     packages = [
+      az
       claudeDeepinfra
       pkgs.gh
       pkgs.glab

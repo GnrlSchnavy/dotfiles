@@ -61,7 +61,10 @@
         # applies the Read(~/.kube/**) deny (claude-code.nix) to the sandbox;
         # this re-allows it there only. The Read tool stays denied. Owned
         # outright (set), so the path leaves when this line does.
-        filesystem.allowRead = [ "~/.kube" ];
+        filesystem.allowRead = [
+          "~/.kube"
+          "~/.azure"
+        ];
         # The homelab's GitOps repo, the hub's image repo and these dotfiles
         # (the hub's home-manager config), edited and released from sessions
         # in other projects. Lists concatenate, so this adds to the caches

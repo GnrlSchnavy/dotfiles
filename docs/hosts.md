@@ -50,7 +50,10 @@ by scoped environment tokens (`GITHUB_TOKEN`, `GITLAB_TOKEN`, and
 GitLab remotes are rewritten to HTTPS, since the hub has no SSH keys, and
 any other SSH remote fails at once with the HTTPS form to use
 (`system/bin/git-ssh-unavailable.sh`). Repos with an Azure DevOps remote
-commit as Sytac (`nix/profiles/sytac/identity.nix`), unsigned. It also carries offline Kubernetes tools (`kubectl`,
+commit as Sytac (`nix/profiles/sytac/identity.nix`), unsigned, and agents
+open their pull requests with `az repos pr`: the sytac profile's `az`
+launcher (`nix/profiles/sytac/az.nix`) hands it `AZURE_DEVOPS_TOKEN`,
+with no `az login` on the hub. It also carries offline Kubernetes tools (`kubectl`,
 `kustomize`, `kubeseal`, `kubeconform`, `yamllint`, `gitleaks`) for
 GitOps repos; it has no cluster access. `claude-deepinfra` runs Claude
 Code on DeepSeek through DeepInfra for the hub's second Claude provider
