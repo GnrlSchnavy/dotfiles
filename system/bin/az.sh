@@ -2,7 +2,8 @@
 # az [arguments...]
 #
 # The Azure CLI with the azure-devops extension, for the sytac profile and the
-# hub (nix/profiles/sytac/az.nix, which puts the real az first on PATH).
+# hub (nix/profiles/sytac/az.nix, which puts the real az first on PATH and
+# sets AZURE_EXTENSION_DIR to the extension).
 #
 # - Telemetry to Microsoft and the per-command log files under ~/.azure stay
 #   off, however az is started (a shell, Claude's Bash tool, T3 Code). Claude's
