@@ -73,6 +73,16 @@ jobs:
           set -euo pipefail
           fail() { echo "::error::$1"; exit 1; }
 
+          # The Azure CLI comes from cache.nixos.org (this job's only
+          # cache, as for the hub image), not built here: built, it adds
+          # minutes to every image build (azure-cli.withExtensions changes
+          # the CLI's derivation; nix/profiles/sytac/az.nix).
+          plan="$(nix build ./nix#homeConfigurations.hub.activationPackage --dry-run 2>&1)"
+          built="$(sed -n '/will be built/,/will be fetched/p' <<<"$plan")"
+          if grep -E -- '-azure-cli-[0-9][^/]*\.drv$' <<<"$built"; then
+            fail "the hub's Azure CLI would be built from source, not fetched from cache.nixos.org"
+          fi
+
           nix build ./nix#homeConfigurations.hub.activationPackage
 
           for skill in openspec-propose tdd orchestrate; do

@@ -285,7 +285,10 @@ next to `personal`; never on a client Mac.
   telemetry to Microsoft and its per-command log files under `~/.azure`,
   however it's started. Without those log files it also runs in Claude's
   Bash sandbox, which can read `~/.azure` (`personal/claude.nix`) but not
-  write it. The hub uses the same launcher.
+  write it. The hub uses the same launcher. It runs the stock
+  `azure-cli`, which cache.nixos.org has, and loads the extension through
+  `AZURE_EXTENSION_DIR`: `azure-cli.withExtensions` would build the whole
+  CLI from source, minutes on every hub image build.
 - **The hub** works on Sytac repos too, over HTTPS with an Azure DevOps
   token instead of the key, as Sytac but unsigned
   ([hosts.md](hosts.md#the-hub-not-a-darwin-host)). The name and email
