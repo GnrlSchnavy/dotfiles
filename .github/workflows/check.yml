@@ -13,8 +13,7 @@ name: fresh-install test
 # macOS 27 on Apple Silicon, like the real host. GitHub now names macOS
 # images after their Xcode version, so the macOS 27 image is `xcode-27`
 # (public preview). A job its small pool never picks up is re-run once by
-# retry-starved.yml; if it keeps queueing or misbehaves, `macos-26` is the
-# GA fallback.
+# retry-starved.yml; every re-run uses `macos-26`, the GA image.
 
 # No path filters: master's ruleset requires these checks, and a filtered-out
 # PR would never report them. Docs changes need the gitleaks scan and the
@@ -163,7 +162,9 @@ jobs:
       matrix:
         host: [ci, ci-work]
     name: fresh-install (${{ matrix.host }})
-    runs-on: xcode-27
+    # macOS 27 first; any re-run (retry-starved.yml's or yours) on macOS 26,
+    # which isn't a preview. For another try on 27, push again.
+    runs-on: ${{ github.run_attempt == 1 && 'xcode-27' || 'macos-26' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

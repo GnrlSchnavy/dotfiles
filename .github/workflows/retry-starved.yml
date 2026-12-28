@@ -5,7 +5,8 @@ name: retry starved jobs
 # attempts"). The fresh-install jobs run on the macOS 27 image (xcode-27),
 # in public preview with a small pool, so now and then one starves and its
 # required check goes red without having run. This re-runs the starved jobs
-# once, and only when starvation is the run's sole failure:
+# once, on macos-26 (check.yml picks the image by attempt), and only when
+# starvation is the run's sole failure:
 # scripts/ci-retry-starved.sh decides, tests/ci-retry.sh pins how.
 #
 # workflow_run always runs this file as it is on master, on master's
