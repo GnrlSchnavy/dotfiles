@@ -24,9 +24,8 @@ on every push/PR to `master` (plus manual dispatch). Two jobs:
    GitHub-hosted `xcode-27` runner: macOS 27 on Apple Silicon, in
    public preview (~10–15 min). GitHub names macOS images after their
    Xcode version now. A job the preview pool never picks up is re-run
-   once on its own ([below](#starved-jobs-are-re-run-once)); `macos-26`
-   is the GA fallback if the image keeps queueing or misbehaves.
-   Described below.
+   once on its own, on `macos-26`
+   ([below](#starved-jobs-are-re-run-once)). Described below.
 
 ## What the fresh-install job does
 
@@ -110,7 +109,12 @@ nothing when anything else failed, or for a run a newer push cancelled
 a re-run that starves again is yours to re-run (the job's Re-run
 button). `tests/ci-retry.sh` covers these cases against a stub `gh`.
 
-It runs from `master`'s copy of the workflow (`workflow_run`), with a
+The first attempt runs on `xcode-27`, every re-run on `macos-26`, the GA
+image: `runs-on` in `check.yml` looks at `github.run_attempt`. So a check that went green on a re-run was tested on
+macOS 26, not on the Macs' macOS 27, and re-running a job that really
+failed changes the image too. For another try on 27, push again.
+
+The retry runs from `master`'s copy of the workflow (`workflow_run`), with a
 token that may re-run jobs (`actions: write`), on `master`'s checkout.
 
 ## `master` is protected

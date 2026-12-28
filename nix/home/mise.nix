@@ -19,7 +19,7 @@
 {
   programs.mise = {
     enable = true;
-    # Use the stock package: on nixpkgs 26.05 mise and its direnv are in the
+    # Use the stock package: on nixpkgs 26.11 mise and its direnv are in the
     # binary cache. (On 25.11 they weren't, and building direnv locally failed:
     # its test suite runs fish, whose cached binary has an invalid code
     # signature, so macOS kills it. Overriding the package forces that build.)

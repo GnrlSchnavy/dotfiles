@@ -22,9 +22,9 @@ There is no Stow and no manual symlinking.
 
 ## Flake wiring (`nix/flake.nix`)
 
-Inputs: `nixpkgs` (`nixpkgs-26.05-darwin`, the branch Hydra tests and
-caches for macOS), `nix-darwin` (`nix-darwin-26.05`), `home-manager`
-(`release-26.05`), `nix-homebrew`, and `nixvim` (`nixos-26.05`). Move
+Inputs: `nixpkgs` (`nixpkgs-26.11`, one branch for macOS and Linux since
+that release), `nix-darwin` (`nix-darwin-26.11`), `home-manager`
+(`release-26.11`), `nix-homebrew`, and `nixvim` (`nixos-26.11`). Move
 them to the next release together, and leave `system.stateVersion` /
 `home.stateVersion` alone unless the release notes say otherwise.
 

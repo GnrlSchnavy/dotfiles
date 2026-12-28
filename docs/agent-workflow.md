@@ -36,8 +36,8 @@ idea ─► clarify ─► /openspec-propose ─► you approve ─► implement
 
 ## OpenSpec
 
-The CLI comes from a `nixpkgs-unstable` flake input (stable 26.05 carries
-1.x). Its skills are generated at build time by running `openspec init
+The CLI comes from a `nixpkgs-unstable` flake input (stable 26.11 stays
+on 2.0.0). Its skills are generated at build time by running `openspec init
 --scope project --tools claude` in a scratch project with that same
 package, so CLI and skills always match:
 
